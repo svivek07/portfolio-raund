@@ -1,0 +1,6 @@
+{
+  "name": "raund — Independent Design Practice",
+  "description": "An interactive, plug-and-play editable design studio portfolio for raund featuring brand identity, digital experiences, packaging, spatial design, and editorial case studies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

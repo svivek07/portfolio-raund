@@ -1,0 +1,938 @@
+import React, {useEffect, useRef, useState} from 'react';
+import {AnimatePresence, motion} from 'motion/react';
+import {
+  ArrowUp,
+  ArrowUpRight,
+  ChevronDown,
+  Loader2,
+  MessageCircle,
+  Send,
+  Sparkles,
+} from 'lucide-react';
+import {FaqItem, StudioInfo} from '../types/portfolio';
+import {EditableText} from './EditableText';
+
+const WEB3FORMS_KEY =
+  (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined)?.trim() ||
+  'b1de2e14-83d5-4218-acd8-8bb28aaffb46';
+
+const CELEBRATION_CONFETTI = [
+  {x: -135, y: 155, r: 220, color: '#D9232E', w: 9, h: 4, round: false, delay: 0.05},
+  {x: -108, y: 195, r: -180, color: '#F59E0B', w: 6, h: 6, round: true, delay: 0.1},
+  {x: -82, y: 135, r: 310, color: '#FFFFFF', w: 8, h: 3, round: false, delay: 0.02},
+  {x: -58, y: 215, r: -260, color: '#D9232E', w: 5, h: 5, round: true, delay: 0.16},
+  {x: -36, y: 165, r: 190, color: '#3B82F6', w: 9, h: 4, round: false, delay: 0.08},
+  {x: -14, y: 205, r: -145, color: '#F59E0B', w: 7, h: 3, round: false, delay: 0.12},
+  {x: 16, y: 185, r: 275, color: '#D9232E', w: 6, h: 6, round: true, delay: 0.04},
+  {x: 42, y: 220, r: -290, color: '#FFFFFF', w: 9, h: 4, round: false, delay: 0.14},
+  {x: 68, y: 148, r: 170, color: '#F59E0B', w: 8, h: 3, round: false, delay: 0.07},
+  {x: 96, y: 200, r: -210, color: '#D9232E', w: 10, h: 4, round: false, delay: 0.11},
+  {x: 124, y: 160, r: 320, color: '#3B82F6', w: 5, h: 5, round: true, delay: 0.06},
+  {x: 148, y: 190, r: -240, color: '#F59E0B', w: 8, h: 3, round: false, delay: 0.15},
+  {x: -120, y: 95, r: 150, color: '#F59E0B', w: 7, h: 3, round: false, delay: 0.18},
+  {x: -64, y: 88, r: -200, color: '#D9232E', w: 6, h: 6, round: true, delay: 0.09},
+  {x: 60, y: 92, r: 230, color: '#D9232E', w: 8, h: 3, round: false, delay: 0.13},
+  {x: 118, y: 102, r: -175, color: '#FFFFFF', w: 5, h: 5, round: true, delay: 0.19},
+  {x: -90, y: 245, r: 340, color: '#3B82F6', w: 7, h: 3, round: false, delay: 0.22},
+  {x: 86, y: 240, r: -310, color: '#D9232E', w: 8, h: 4, round: false, delay: 0.2},
+];
+
+interface ContactFooterProps {
+  studio: StudioInfo;
+  editMode: boolean;
+  preselectedService: string;
+  onUpdateStudio: (patch: Partial<StudioInfo>) => void;
+  onUpdateFaq: (faqId: string, patch: Partial<FaqItem>) => void;
+}
+
+const SERVICE_OPTIONS = [
+  'Logo Design',
+  'Brand Identity',
+  'Packaging Design',
+  'Complete Branding Suite',
+];
+
+export function ContactFooter({
+  studio,
+  editMode,
+  preselectedService,
+  onUpdateStudio,
+  onUpdateFaq,
+}: ContactFooterProps) {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [company, setCompany] = useState('');
+  const [phone, setPhone] = useState('');
+  const [service, setService] = useState<string>(SERVICE_OPTIONS[0]);
+  const [socialLink, setSocialLink] = useState('');
+  const [message, setMessage] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [openFaqId, setOpenFaqId] = useState<string | null>(
+    studio.faqs[0]?.id || null
+  );
+  const [footerLogoFailed, setFooterLogoFailed] = useState(false);
+  const formCardRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (preselectedService) {
+      setService(preselectedService);
+      setSubmitted(false);
+    }
+  }, [preselectedService]);
+
+  useEffect(() => {
+    if (submitted && formCardRef.current) {
+      formCardRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }
+  }, [submitted]);
+
+  const targetEmail = (studio.email || 'raund.co@gmail.com').trim();
+  const subjectLine = `New ${service} Brief — ${name.trim()}${
+    company.trim() ? ` (${company.trim()})` : ''
+  }`;
+
+  const formattedBriefBody = [
+    `Hi ${studio.founderName},`,
+    '',
+    `New project inquiry from ${studio.brandName}:`,
+    `• Name: ${name.trim()}`,
+    `• Email: ${email.trim()}`,
+    `• Company: ${company.trim() || 'Not specified'}`,
+    `• Phone / WhatsApp: ${phone.trim() || 'Not specified'}`,
+    `• Service: ${service}`,
+    `• Website / Social: ${socialLink.trim() || 'Not specified'}`,
+    '',
+    'Project Brief:',
+    message.trim(),
+  ].join('\n');
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (submitting || !name.trim() || !email.trim() || !message.trim()) return;
+
+    setSubmitting(true);
+    setSubmitError('');
+
+    if (WEB3FORMS_KEY) {
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: subjectLine,
+            from_name: `${name.trim()} (${studio.brandName} Portfolio)`,
+            replyto: email.trim(),
+            name: name.trim(),
+            email: email.trim(),
+            company: company.trim() || 'Not specified',
+            phone: phone.trim() || 'Not specified',
+            service,
+            social_link: socialLink.trim() || 'Not specified',
+            message: message.trim(),
+          }),
+        });
+        const result = (await response.json()) as {success?: boolean};
+        if (!response.ok || !result.success) {
+          throw new Error('Submission failed');
+        }
+      } catch {
+        setSubmitError(
+          `Could not send right now—please try again or reach out directly on WhatsApp or ${targetEmail}.`
+        );
+        setSubmitting(false);
+        return;
+      }
+    }
+
+    setSubmitted(true);
+    setSubmitting(false);
+  };
+
+  const firstName = name.trim().split(/\s+/)[0] || 'there';
+  const whatsappDigits = studio.phone.replace(/[^\d]/g, '');
+  const whatsappHref = whatsappDigits
+    ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+        formattedBriefBody
+      )}`
+    : '';
+
+  return (
+    <>
+      <section
+        id="contact"
+        className="bg-white py-16 dark:bg-[#09090B] lg:py-24"
+      >
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+          {/* Contact Header + Form Split */}
+          <div className="grid grid-cols-1 gap-12 border-b border-[#E4E4E7] pb-16 dark:border-[#27272A] lg:grid-cols-12">
+            {/* Left Studio Details */}
+            <div className="flex flex-col justify-between gap-10 lg:col-span-5">
+              <div className="space-y-4">
+                <div className="flex items-center gap-2 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                  <span>Let’s Connect</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{studio.location}</span>
+                </div>
+
+                <EditableText
+                  as="h2"
+                  value={studio.contactHeadline}
+                  onChange={(next) => onUpdateStudio({contactHeadline: next})}
+                  editMode={editMode}
+                  multiline
+                  className="font-display text-3xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#F4F4F5] lg:text-4xl"
+                />
+
+                <EditableText
+                  as="p"
+                  value={studio.contactLead}
+                  onChange={(next) => onUpdateStudio({contactLead: next})}
+                  editMode={editMode}
+                  multiline
+                  className="text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-6 border-t border-[#E4E4E7] pt-8 dark:border-[#27272A] sm:grid-cols-2">
+                <div className="space-y-1">
+                  <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+                    Studio Lead
+                  </div>
+                  <div className="text-sm font-medium text-[#0A0A0A] dark:text-[#F4F4F5]">
+                    {studio.founderName}
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+                    Location
+                  </div>
+                  <EditableText
+                    as="div"
+                    value={studio.location}
+                    onChange={(next) => onUpdateStudio({location: next})}
+                    editMode={editMode}
+                    className="text-sm text-[#0A0A0A] dark:text-[#F4F4F5]"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+                    Direct Email
+                  </div>
+                  {editMode ? (
+                    <EditableText
+                      as="div"
+                      value={studio.email}
+                      onChange={(next) => onUpdateStudio({email: next})}
+                      editMode={editMode}
+                      className="text-sm font-medium text-[#0A0A0A] dark:text-[#F4F4F5]"
+                    />
+                  ) : (
+                    <a
+                      href={`mailto:${studio.email}`}
+                      className="inline-block text-sm font-medium text-[#0A0A0A] transition-colors hover:text-[#D9232E] dark:text-[#F4F4F5]"
+                    >
+                      {studio.email}
+                    </a>
+                  )}
+                </div>
+
+                <div className="space-y-1">
+                  <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+                    Phone / WhatsApp
+                  </div>
+                  {editMode ? (
+                    <EditableText
+                      as="div"
+                      value={studio.phone}
+                      onChange={(next) => onUpdateStudio({phone: next})}
+                      editMode={editMode}
+                      className="font-mono text-sm text-[#0A0A0A] tabular-nums dark:text-[#F4F4F5]"
+                    />
+                  ) : (
+                    <a
+                      href={`tel:${studio.phone.replace(/\s+/g, '')}`}
+                      className="inline-block font-mono text-sm text-[#0A0A0A] tabular-nums transition-colors hover:text-[#D9232E] dark:text-[#F4F4F5]"
+                    >
+                      {studio.phone}
+                    </a>
+                  )}
+                </div>
+
+                <div className="space-y-1 sm:col-span-2">
+                  <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+                    Social Channels
+                  </div>
+                  <div className="flex flex-wrap items-center gap-5 pt-1 text-sm font-medium text-[#0A0A0A] dark:text-[#F4F4F5]">
+                    <a
+                      href={studio.instagramUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 transition-colors hover:text-[#D9232E]"
+                    >
+                      <span>Instagram ({studio.instagramHandle})</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                    {studio.behanceHandle && (
+                      <a
+                        href={
+                          studio.behanceHandle.startsWith('http')
+                            ? studio.behanceHandle
+                            : `https://www.${studio.behanceHandle}`
+                        }
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 transition-colors hover:text-[#D9232E]"
+                      >
+                        <span>Behance</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                    <a
+                      href={studio.linkedinUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 transition-colors hover:text-[#D9232E]"
+                    >
+                      <span>LinkedIn</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Interactive Project Brief Form */}
+            <div
+              ref={formCardRef}
+              className="relative overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#F6F6F4] p-6 dark:border-[#27272A] dark:bg-[#121215] lg:col-span-7 lg:p-10"
+            >
+              <AnimatePresence mode="wait">
+                {submitted ? (
+                  <motion.div
+                    key="brief-success"
+                    initial={{opacity: 0, y: 20, scale: 0.97}}
+                    animate={{opacity: 1, y: 0, scale: 1}}
+                    exit={{opacity: 0, y: -12}}
+                    transition={{duration: 0.45, ease: [0.22, 1, 0.36, 1]}}
+                    className="relative flex h-full flex-col items-center justify-center gap-6 py-6 text-center sm:py-8"
+                  >
+                    {/* Ambient radial vermilion glow behind emblem */}
+                    <motion.div
+                      aria-hidden="true"
+                      initial={{opacity: 0, scale: 0.6}}
+                      animate={{opacity: [0, 0.35, 0.16], scale: [0.6, 1.25, 1]}}
+                      transition={{duration: 1.6, ease: 'easeOut'}}
+                      className="pointer-events-none absolute top-4 h-44 w-44 rounded-full bg-[#D9232E] blur-3xl"
+                    />
+
+                    {/* Bespoke RAUND 360° Living Orbital Emblem + Geometric Confetti */}
+                    <div className="relative flex h-28 w-28 items-center justify-center">
+                      {/* Full-card geometric confetti shower */}
+                      {CELEBRATION_CONFETTI.map((piece, idx) => (
+                        <motion.span
+                          key={idx}
+                          aria-hidden="true"
+                          initial={{x: 0, y: 0, scale: 0, rotate: 0, opacity: 0}}
+                          animate={{
+                            x: [0, piece.x * 0.72, piece.x],
+                            y: [0, -56 - (idx % 4) * 14, piece.y],
+                            scale: [0, 1.2, 1, 0],
+                            rotate: [0, piece.r * 0.6, piece.r],
+                            opacity: [0, 1, 0.95, 0],
+                          }}
+                          transition={{
+                            duration: 2.35,
+                            delay: piece.delay,
+                            ease: [0.18, 0.88, 0.32, 1],
+                          }}
+                          className="pointer-events-none absolute z-20"
+                          style={{
+                            width: piece.w,
+                            height: piece.h,
+                            borderRadius: piece.round ? '9999px' : '2px',
+                            backgroundColor: piece.color,
+                          }}
+                        />
+                      ))}
+
+                      {/* Expanding sonar pulse rings */}
+                      <motion.span
+                        aria-hidden="true"
+                        initial={{scale: 0.55, opacity: 0.85}}
+                        animate={{scale: 2.1, opacity: 0}}
+                        transition={{
+                          duration: 1.4,
+                          repeat: Infinity,
+                          repeatDelay: 2.2,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        className="pointer-events-none absolute h-16 w-16 rounded-full border-2 border-[#D9232E]"
+                      />
+                      <motion.span
+                        aria-hidden="true"
+                        initial={{scale: 0.65, opacity: 0.5}}
+                        animate={{scale: 2.55, opacity: 0}}
+                        transition={{
+                          duration: 1.7,
+                          delay: 0.2,
+                          repeat: Infinity,
+                          repeatDelay: 1.9,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        className="pointer-events-none absolute h-16 w-16 rounded-full border border-[#D9232E]/50"
+                      />
+
+                      {/* Continuous slow-rotating 360° dashed studio compass ring */}
+                      <motion.svg
+                        viewBox="0 0 112 112"
+                        className="pointer-events-none absolute inset-0 h-28 w-28 text-[#0A0A0A]/25 dark:text-white/25"
+                        animate={{rotate: 360}}
+                        transition={{
+                          duration: 18,
+                          repeat: Infinity,
+                          ease: 'linear',
+                        }}
+                        aria-hidden="true"
+                      >
+                        <circle
+                          cx="56"
+                          cy="56"
+                          r="50"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.25"
+                          strokeDasharray="5 6"
+                        />
+                      </motion.svg>
+
+                      {/* Counter-orbiting vermilion satellite dot */}
+                      <motion.div
+                        aria-hidden="true"
+                        animate={{rotate: -360}}
+                        transition={{
+                          duration: 6.5,
+                          repeat: Infinity,
+                          ease: 'linear',
+                        }}
+                        className="pointer-events-none absolute inset-0"
+                      >
+                        <span className="absolute top-[3px] left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#D9232E] shadow-sm shadow-[#D9232E]" />
+                      </motion.div>
+
+                      {/* Center spring-popped vermilion badge with stroke-drawn check */}
+                      <motion.div
+                        initial={{scale: 0.35, rotate: -22}}
+                        animate={{scale: 1, rotate: 0}}
+                        transition={{
+                          type: 'spring',
+                          stiffness: 280,
+                          damping: 16,
+                          delay: 0.06,
+                        }}
+                        className="relative z-10 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#D9232E] text-white shadow-xl shadow-[#D9232E]/35"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          className="h-8 w-8"
+                          aria-hidden="true"
+                        >
+                          <motion.path
+                            d="M5 12.75L9.75 17.5L19 7.5"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            initial={{pathLength: 0}}
+                            animate={{pathLength: 1}}
+                            transition={{
+                              duration: 0.55,
+                              delay: 0.25,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                          />
+                        </svg>
+                      </motion.div>
+                    </div>
+
+                    {/* Celebratory Editorial Copy */}
+                    <motion.div
+                      initial={{opacity: 0, y: 14}}
+                      animate={{opacity: 1, y: 0}}
+                      transition={{duration: 0.5, delay: 0.22}}
+                      className="max-w-lg space-y-3"
+                    >
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D9232E]/25 bg-[#D9232E]/10 px-3 py-1 font-mono text-[11px] font-medium tracking-[0.14em] text-[#D9232E] uppercase">
+                        <Sparkles className="h-3.5 w-3.5" />
+                        <span>360° Perspective Unlocked · Brief Sent</span>
+                      </div>
+                      <h3 className="font-display text-2xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#F4F4F5] sm:text-3xl">
+                        Bravo, {firstName} — your brand’s next chapter starts
+                        now.
+                      </h3>
+                      <p className="text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA] sm:text-base">
+                        Most founders only think about elevating their
+                        brand—you just made the move that actually builds one.
+                        Your{' '}
+                        <span className="font-medium text-[#0A0A0A] dark:text-[#F4F4F5]">
+                          {service.toLowerCase()}
+                        </span>{' '}
+                        brief
+                        {company.trim() ? ` for ${company.trim()}` : ''} is with{' '}
+                        <span className="font-medium text-[#0A0A0A] dark:text-[#F4F4F5]">
+                          {studio.founderName}
+                        </span>
+                        , and you’ll receive a personal reply at{' '}
+                        <span className="font-medium text-[#0A0A0A] dark:text-[#F4F4F5]">
+                          {email}
+                        </span>{' '}
+                        within 24 hours.
+                      </p>
+                    </motion.div>
+
+                    {/* Animated Journey Strip with Sweeping Progress Hairline */}
+                    <motion.div
+                      initial={{opacity: 0, y: 14}}
+                      animate={{opacity: 1, y: 0}}
+                      transition={{duration: 0.45, delay: 0.36}}
+                      className="relative w-full border-y border-[#E4E4E7] py-5 text-left dark:border-[#27272A]"
+                    >
+                      <motion.div
+                        aria-hidden="true"
+                        initial={{scaleX: 0}}
+                        animate={{scaleX: 1}}
+                        transition={{
+                          duration: 0.9,
+                          delay: 0.45,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="absolute top-0 left-0 h-[2px] w-full origin-left bg-gradient-to-r from-[#D9232E] via-[#F59E0B] to-[#D9232E]/20"
+                      />
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                        {[
+                          {
+                            step: '01 · DONE',
+                            title: 'Brief Received',
+                            desc: 'Delivered to RAUND Studio',
+                            active: true,
+                          },
+                          {
+                            step: '02 · WITHIN 24H',
+                            title: 'Founder Review',
+                            desc: 'Studying your brand & vision',
+                            active: false,
+                          },
+                          {
+                            step: '03 · NEXT',
+                            title: 'Creative Blueprint',
+                            desc: 'Scope, timeline & kickoff',
+                            active: false,
+                          },
+                        ].map((item, idx) => (
+                          <motion.div
+                            key={item.step}
+                            initial={{opacity: 0, y: 10}}
+                            animate={{opacity: 1, y: 0}}
+                            transition={{
+                              duration: 0.38,
+                              delay: 0.48 + idx * 0.1,
+                            }}
+                            className="space-y-0.5"
+                          >
+                            <div
+                              className={`font-mono text-[10px] font-semibold tracking-wider ${
+                                item.active
+                                  ? 'text-[#D9232E]'
+                                  : 'text-[#71717A] dark:text-[#A1A1AA]'
+                              }`}
+                            >
+                              {item.step}
+                            </div>
+                            <div className="text-xs font-semibold text-[#0A0A0A] dark:text-[#F4F4F5]">
+                              {item.title}
+                            </div>
+                            <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+                              {item.desc}
+                            </div>
+                          </motion.div>
+                        ))}
+                      </div>
+                    </motion.div>
+
+                    {/* Clean Optional Actions (1-Click Done, Optional WhatsApp Fast-Track) */}
+                    <motion.div
+                      initial={{opacity: 0, y: 10}}
+                      animate={{opacity: 1, y: 0}}
+                      transition={{duration: 0.4, delay: 0.68}}
+                      className="flex flex-wrap items-center justify-center gap-3 pt-1"
+                    >
+                      {whatsappHref && (
+                        <a
+                          href={whatsappHref}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-md bg-[#0A0A0A] px-4 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#D9232E] dark:bg-white dark:text-[#09090B] dark:hover:bg-[#D9232E] dark:hover:text-white"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          <span>Optional: Chat on WhatsApp</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSubmitted(false);
+                          setSubmitError('');
+                          setName('');
+                          setEmail('');
+                          setCompany('');
+                          setPhone('');
+                          setSocialLink('');
+                          setMessage('');
+                        }}
+                        className="rounded-md border border-[#D4D4D8] bg-white px-4 py-2.5 text-xs font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:hover:border-white"
+                      >
+                        Send Another Brief
+                      </button>
+                    </motion.div>
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    key="brief-form"
+                    initial={{opacity: 0}}
+                    animate={{opacity: 1}}
+                    exit={{opacity: 0, y: -10}}
+                    transition={{duration: 0.25}}
+                    onSubmit={handleSubmit}
+                    className="space-y-5"
+                  >
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <label className="block space-y-1.5">
+                      <span className="text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                        Your Name *
+                      </span>
+                      <input
+                        type="text"
+                        required
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Your full name"
+                        className="h-11 w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                      />
+                    </label>
+
+                    <label className="block space-y-1.5">
+                      <span className="text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                        Your Email *
+                      </span>
+                      <input
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@company.com"
+                        className="h-11 w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <label className="block space-y-1.5">
+                      <span className="text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                        Company Name
+                      </span>
+                      <input
+                        type="text"
+                        value={company}
+                        onChange={(e) => setCompany(e.target.value)}
+                        placeholder="Brand or organization"
+                        className="h-11 w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                      />
+                    </label>
+
+                    <label className="block space-y-1.5">
+                      <span className="text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                        Contact Number
+                      </span>
+                      <input
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="+91 ..."
+                        className="h-11 w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <label className="block space-y-1.5">
+                      <span className="text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                        Service You Are Looking For *
+                      </span>
+                      <select
+                        value={service}
+                        onChange={(e) => setService(e.target.value)}
+                        className="h-11 w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 text-sm text-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                      >
+                        {SERVICE_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+
+                    <label className="block space-y-1.5">
+                      <span className="text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                        Website / Social Media Link
+                      </span>
+                      <input
+                        type="text"
+                        value={socialLink}
+                        onChange={(e) => setSocialLink(e.target.value)}
+                        placeholder="https://..."
+                        className="h-11 w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                      />
+                    </label>
+                  </div>
+
+                  <label className="block space-y-1.5">
+                    <span className="text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                      Description About Your Company & References *
+                    </span>
+                    <textarea
+                      required
+                      rows={4}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="Share your brand vision, target audience, timeline, and any visual references..."
+                      className="w-full resize-y rounded-lg border border-[#D4D4D8] bg-white px-3.5 py-3 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                    />
+                  </label>
+
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="rounded-lg border border-[#D9232E]/30 bg-[#D9232E]/10 px-3.5 py-2.5 text-xs text-[#D9232E]"
+                    >
+                      {submitError}
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                    <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+                      Delivered to {studio.email} · Typical response within 24h
+                    </span>
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="inline-flex items-center gap-2 rounded-md bg-[#0A0A0A] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#D9232E] disabled:opacity-65 dark:bg-white dark:text-[#09090B] dark:hover:bg-[#D9232E] dark:hover:text-white whitespace-nowrap shrink-0"
+                    >
+                      {submitting ? (
+                        <>
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          <span>Sending Brief…</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Let’s Create</span>
+                          <Send className="h-3.5 w-3.5" />
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </motion.form>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Frequently Asked Questions */}
+          <div className="pt-16">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+              <div className="space-y-2 lg:col-span-4">
+                <div className="text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                  Frequently Asked Questions
+                </div>
+                <h3 className="font-display text-3xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#F4F4F5]">
+                  Common questions before we start.
+                </h3>
+              </div>
+
+              <div className="divide-y divide-[#E4E4E7] border-y border-[#E4E4E7] dark:divide-[#27272A] dark:border-[#27272A] lg:col-span-8">
+                {studio.faqs.map((faq) => {
+                  const isOpen = openFaqId === faq.id || editMode;
+                  return (
+                    <div key={faq.id} className="py-5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setOpenFaqId((prev) =>
+                            prev === faq.id ? null : faq.id
+                          )
+                        }
+                        aria-expanded={isOpen}
+                        className="flex w-full items-center justify-between gap-4 text-left"
+                      >
+                        <EditableText
+                          as="span"
+                          value={faq.question}
+                          onChange={(next) =>
+                            onUpdateFaq(faq.id, {question: next})
+                          }
+                          editMode={editMode}
+                          className="font-display text-lg font-semibold text-[#0A0A0A] dark:text-[#F4F4F5]"
+                        />
+                        <ChevronDown
+                          className={`h-4 w-4 shrink-0 text-[#71717A] transition-transform duration-200 ${
+                            isOpen ? 'rotate-180 text-[#D9232E]' : ''
+                          }`}
+                        />
+                      </button>
+
+                      {isOpen && (
+                        <div className="mt-3 pr-8">
+                          <EditableText
+                            as="p"
+                            value={faq.answer}
+                            onChange={(next) =>
+                              onUpdateFaq(faq.id, {answer: next})
+                            }
+                            editMode={editMode}
+                            multiline
+                            className="text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Monumental Pentagram-Inspired Full-Width Black RAUND Footer */}
+      <footer className="border-t border-white/10 bg-[#050505] text-white">
+        <div className="mx-auto max-w-[1440px] px-6 pt-14 pb-10 lg:px-12 lg:pt-20 lg:pb-12">
+          {/* Top Editorial About Row */}
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <a
+                href="#about"
+                className="text-sm font-medium text-white/90 transition-colors hover:text-[#D9232E]"
+              >
+                About
+              </a>
+            </div>
+            <div className="lg:col-span-6">
+              <EditableText
+                as="p"
+                value={studio.footerManifesto}
+                onChange={(next) => onUpdateStudio({footerManifesto: next})}
+                editMode={editMode}
+                multiline
+                ariaLabel="Footer studio manifesto"
+                className="max-w-xl text-base leading-relaxed text-white/90 sm:text-lg"
+              />
+            </div>
+          </div>
+
+          {/* Monumental Edge-to-Edge RAUND Wordmark */}
+          <div className="my-14 sm:my-20 lg:my-24">
+            {studio.logoWordmarkWhiteUrl && !footerLogoFailed ? (
+              <img
+                src={studio.logoWordmarkWhiteUrl}
+                alt={studio.brandName}
+                referrerPolicy="no-referrer"
+                onError={() => setFooterLogoFailed(true)}
+                className="block w-full h-auto max-h-[280px] object-contain select-none"
+              />
+            ) : (
+              <div className="font-display text-[clamp(4.5rem,18vw,17rem)] leading-[0.88] font-bold tracking-tight text-white select-none">
+                {studio.brandName}
+              </div>
+            )}
+          </div>
+
+          {/* Quiet Bottom Navigation & Legal Strip */}
+          <div className="flex flex-col items-start justify-between gap-6 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row sm:items-center">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a
+                href={studio.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-white"
+              >
+                Instagram
+              </a>
+              {studio.behanceHandle && (
+                <a
+                  href={
+                    studio.behanceHandle.startsWith('http')
+                      ? studio.behanceHandle
+                      : `https://www.${studio.behanceHandle}`
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  className="transition-colors hover:text-white"
+                >
+                  Behance
+                </a>
+              )}
+              <a
+                href={studio.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="transition-colors hover:text-white"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={`mailto:${studio.email}`}
+                className="transition-colors hover:text-white"
+              >
+                Email
+              </a>
+              <a href="#projects" className="transition-colors hover:text-white">
+                Projects
+              </a>
+              <a href="#services" className="transition-colors hover:text-white">
+                Services
+              </a>
+              <a href="#contact" className="transition-colors hover:text-white">
+                Contact
+              </a>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pr-28 sm:pr-32">
+              <span>{studio.location}</span>
+              <span className="font-mono tabular-nums">
+                © {new Date().getFullYear()} {studio.brandName}
+              </span>
+              <a
+                href="#top"
+                className="inline-flex items-center gap-1 font-medium text-white transition-colors hover:text-[#D9232E]"
+              >
+                <span>Top</span>
+                <ArrowUp className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}

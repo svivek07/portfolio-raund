@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ink: #0a0a0a;
+  --color-muted: #52525b;
+  --color-stone-surface: #f6f6f4;
+  --color-hairline: #e4e4e7;
+  --color-vermilion: #d9232e;
+  --color-vermilion-dark: #b91c25;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #ffffff;
+  }
+
+  html.dark {
+    color: #f4f4f5;
+    background-color: #09090b;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-vermilion);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes raund-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.raund-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: raund-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.raund-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes raund-eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.raund-eq-playing .raund-eq-bar {
+  transform-origin: center;
+  animation: raund-eq-bar 0.9s ease-in-out infinite;
+}
+
+.raund-eq-playing .raund-eq-bar:nth-child(1) {
+  animation-delay: 0ms;
+  animation-duration: 0.85s;
+}
+.raund-eq-playing .raund-eq-bar:nth-child(2) {
+  animation-delay: 140ms;
+  animation-duration: 0.72s;
+}
+.raund-eq-playing .raund-eq-bar:nth-child(3) {
+  animation-delay: 260ms;
+  animation-duration: 0.96s;
+}
+.raund-eq-playing .raund-eq-bar:nth-child(4) {
+  animation-delay: 90ms;
+  animation-duration: 0.78s;
+}
+.raund-eq-playing .raund-eq-bar:nth-child(5) {
+  animation-delay: 210ms;
+  animation-duration: 0.88s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .raund-marquee-track {
+    animation: none;
+  }
+  .raund-eq-playing .raund-eq-bar {
+    animation: none;
+  }
+}
