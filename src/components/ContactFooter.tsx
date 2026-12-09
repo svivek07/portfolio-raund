@@ -3,14 +3,18 @@ import {AnimatePresence, motion} from 'motion/react';
 import {
   ArrowUp,
   ArrowUpRight,
+  Calendar,
   ChevronDown,
   Loader2,
   MessageCircle,
   Send,
   Sparkles,
+  Video,
 } from 'lucide-react';
 import {FaqItem, StudioInfo} from '../types/portfolio';
 import {EditableText} from './EditableText';
+
+const CAL_BOOKING_URL = 'https://cal.com/raund-888/30min';
 
 const WEB3FORMS_KEY =
   (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined)?.trim() ||
@@ -39,6 +43,7 @@ const CELEBRATION_CONFETTI = [
 
 interface ContactFooterProps {
   studio: StudioInfo;
+  theme: 'light' | 'dark';
   editMode: boolean;
   preselectedService: string;
   onUpdateStudio: (patch: Partial<StudioInfo>) => void;
@@ -54,11 +59,15 @@ const SERVICE_OPTIONS = [
 
 export function ContactFooter({
   studio,
+  theme,
   editMode,
   preselectedService,
   onUpdateStudio,
   onUpdateFaq,
 }: ContactFooterProps) {
+  const [contactMode, setContactMode] = useState<'call' | 'brief'>('call');
+  const [calLoaded, setCalLoaded] = useState(false);
+  const [calHeight, setCalHeight] = useState(660);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -76,9 +85,37 @@ export function ContactFooter({
   const formCardRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    setCalLoaded(false);
+  }, [theme]);
+
+  useEffect(() => {
+    const handleCalMessage = (event: MessageEvent) => {
+      if (
+        typeof event.origin === 'string' &&
+        !event.origin.includes('cal.com')
+      ) {
+        return;
+      }
+      const payload = event.data;
+      if (!payload || typeof payload !== 'object') return;
+      const maybeHeight =
+        (payload as {data?: {iframeHeight?: number; height?: number}}).data
+          ?.iframeHeight ??
+        (payload as {data?: {height?: number}}).data?.height ??
+        (payload as {iframeHeight?: number}).iframeHeight;
+      if (typeof maybeHeight === 'number' && maybeHeight > 480) {
+        setCalHeight(Math.min(1100, Math.max(600, Math.ceil(maybeHeight) + 16)));
+      }
+    };
+    window.addEventListener('message', handleCalMessage);
+    return () => window.removeEventListener('message', handleCalMessage);
+  }, []);
+
+  useEffect(() => {
     if (preselectedService) {
       setService(preselectedService);
       setSubmitted(false);
+      setContactMode('brief');
     }
   }, [preselectedService]);
 
@@ -165,6 +202,140 @@ export function ContactFooter({
       )}`
     : '';
 
+  const calEmbedUrl = `${CAL_BOOKING_URL}?embed=true&layout=month_view&theme=${theme}`;
+
+  const renderStudioChannels = (layout: 'stacked' | 'strip') => (
+    <div
+      className={
+        layout === 'strip'
+          ? 'grid grid-cols-1 gap-6 pt-8 sm:grid-cols-2 lg:grid-cols-4'
+          : 'grid grid-cols-1 gap-6 border-t border-[#E4E4E7] pt-8 dark:border-[#27272A] sm:grid-cols-2'
+      }
+    >
+      <div className="space-y-1">
+        <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+          Studio Lead
+        </div>
+        <div className="text-sm font-medium text-[#0A0A0A] dark:text-[#F4F4F5]">
+          {studio.founderName}
+        </div>
+        {layout === 'strip' && (
+          <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+            {studio.location}
+          </div>
+        )}
+      </div>
+
+      {layout === 'stacked' && (
+        <div className="space-y-1">
+          <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+            Location
+          </div>
+          <EditableText
+            as="div"
+            value={studio.location}
+            onChange={(next) => onUpdateStudio({location: next})}
+            editMode={editMode}
+            className="text-sm text-[#0A0A0A] dark:text-[#F4F4F5]"
+          />
+        </div>
+      )}
+
+      <div className="space-y-1">
+        <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+          Direct Email
+        </div>
+        {editMode ? (
+          <EditableText
+            as="div"
+            value={studio.email}
+            onChange={(next) => onUpdateStudio({email: next})}
+            editMode={editMode}
+            className="text-sm font-medium text-[#0A0A0A] dark:text-[#F4F4F5]"
+          />
+        ) : (
+          <a
+            href={`mailto:${studio.email}`}
+            className="inline-block text-sm font-medium text-[#0A0A0A] transition-colors hover:text-[#D9232E] dark:text-[#F4F4F5]"
+          >
+            {studio.email}
+          </a>
+        )}
+      </div>
+
+      <div className="space-y-1">
+        <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+          Phone / WhatsApp
+        </div>
+        {editMode ? (
+          <EditableText
+            as="div"
+            value={studio.phone}
+            onChange={(next) => onUpdateStudio({phone: next})}
+            editMode={editMode}
+            className="font-mono text-sm text-[#0A0A0A] tabular-nums dark:text-[#F4F4F5]"
+          />
+        ) : (
+          <a
+            href={`tel:${studio.phone.replace(/\s+/g, '')}`}
+            className="inline-block font-mono text-sm text-[#0A0A0A] tabular-nums transition-colors hover:text-[#D9232E] dark:text-[#F4F4F5]"
+          >
+            {studio.phone}
+          </a>
+        )}
+      </div>
+
+      <div
+        className={
+          layout === 'strip' ? 'space-y-1' : 'space-y-1 sm:col-span-2'
+        }
+      >
+        <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+          Social Channels
+        </div>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 text-sm font-medium text-[#0A0A0A] dark:text-[#F4F4F5]">
+          <a
+            href={studio.instagramUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 transition-colors hover:text-[#D9232E]"
+          >
+            <span>
+              {layout === 'strip'
+                ? 'Instagram'
+                : `Instagram (${studio.instagramHandle})`}
+            </span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+          {studio.behanceHandle && (
+            <a
+              href={
+                studio.behanceHandle.startsWith('http')
+                  ? studio.behanceHandle
+                  : `https://www.${studio.behanceHandle}`
+              }
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 transition-colors hover:text-[#D9232E]"
+            >
+              <span>Behance</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          )}
+          <a
+            href={studio.linkedinUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 transition-colors hover:text-[#D9232E]"
+          >
+            <span>LinkedIn</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <>
       <section
@@ -172,151 +343,162 @@ export function ContactFooter({
         className="bg-white py-16 dark:bg-[#09090B] lg:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-          {/* Contact Header + Form Split */}
-          <div className="grid grid-cols-1 gap-12 border-b border-[#E4E4E7] pb-16 dark:border-[#27272A] lg:grid-cols-12">
-            {/* Left Studio Details */}
-            <div className="flex flex-col justify-between gap-10 lg:col-span-5">
-              <div className="space-y-4">
-                <div className="flex items-center gap-2 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
-                  <span>Let’s Connect</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{studio.location}</span>
-                </div>
-
-                <EditableText
-                  as="h2"
-                  value={studio.contactHeadline}
-                  onChange={(next) => onUpdateStudio({contactHeadline: next})}
-                  editMode={editMode}
-                  multiline
-                  className="font-display text-3xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#F4F4F5] lg:text-4xl"
-                />
-
-                <EditableText
-                  as="p"
-                  value={studio.contactLead}
-                  onChange={(next) => onUpdateStudio({contactLead: next})}
-                  editMode={editMode}
-                  multiline
-                  className="text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA]"
-                />
+          {/* Contact Header + 2-Tab Mode Switcher */}
+          <div className="flex flex-col justify-between gap-8 pb-10 lg:flex-row lg:items-end">
+            <div className="max-w-2xl space-y-4">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                <span>Let’s Connect</span>
+                <span aria-hidden="true">·</span>
+                <span>{studio.location}</span>
               </div>
 
-              <div className="grid grid-cols-1 gap-6 border-t border-[#E4E4E7] pt-8 dark:border-[#27272A] sm:grid-cols-2">
-                <div className="space-y-1">
-                  <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
-                    Studio Lead
-                  </div>
-                  <div className="text-sm font-medium text-[#0A0A0A] dark:text-[#F4F4F5]">
-                    {studio.founderName}
-                  </div>
-                </div>
+              <EditableText
+                as="h2"
+                value={studio.contactHeadline}
+                onChange={(next) => onUpdateStudio({contactHeadline: next})}
+                editMode={editMode}
+                multiline
+                className="font-display text-3xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#F4F4F5] lg:text-4xl"
+              />
 
-                <div className="space-y-1">
-                  <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
-                    Location
-                  </div>
-                  <EditableText
-                    as="div"
-                    value={studio.location}
-                    onChange={(next) => onUpdateStudio({location: next})}
-                    editMode={editMode}
-                    className="text-sm text-[#0A0A0A] dark:text-[#F4F4F5]"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
-                    Direct Email
-                  </div>
-                  {editMode ? (
-                    <EditableText
-                      as="div"
-                      value={studio.email}
-                      onChange={(next) => onUpdateStudio({email: next})}
-                      editMode={editMode}
-                      className="text-sm font-medium text-[#0A0A0A] dark:text-[#F4F4F5]"
-                    />
-                  ) : (
-                    <a
-                      href={`mailto:${studio.email}`}
-                      className="inline-block text-sm font-medium text-[#0A0A0A] transition-colors hover:text-[#D9232E] dark:text-[#F4F4F5]"
-                    >
-                      {studio.email}
-                    </a>
-                  )}
-                </div>
-
-                <div className="space-y-1">
-                  <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
-                    Phone / WhatsApp
-                  </div>
-                  {editMode ? (
-                    <EditableText
-                      as="div"
-                      value={studio.phone}
-                      onChange={(next) => onUpdateStudio({phone: next})}
-                      editMode={editMode}
-                      className="font-mono text-sm text-[#0A0A0A] tabular-nums dark:text-[#F4F4F5]"
-                    />
-                  ) : (
-                    <a
-                      href={`tel:${studio.phone.replace(/\s+/g, '')}`}
-                      className="inline-block font-mono text-sm text-[#0A0A0A] tabular-nums transition-colors hover:text-[#D9232E] dark:text-[#F4F4F5]"
-                    >
-                      {studio.phone}
-                    </a>
-                  )}
-                </div>
-
-                <div className="space-y-1 sm:col-span-2">
-                  <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
-                    Social Channels
-                  </div>
-                  <div className="flex flex-wrap items-center gap-5 pt-1 text-sm font-medium text-[#0A0A0A] dark:text-[#F4F4F5]">
-                    <a
-                      href={studio.instagramUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 transition-colors hover:text-[#D9232E]"
-                    >
-                      <span>Instagram ({studio.instagramHandle})</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                    {studio.behanceHandle && (
-                      <a
-                        href={
-                          studio.behanceHandle.startsWith('http')
-                            ? studio.behanceHandle
-                            : `https://www.${studio.behanceHandle}`
-                        }
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 transition-colors hover:text-[#D9232E]"
-                      >
-                        <span>Behance</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
-                    )}
-                    <a
-                      href={studio.linkedinUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 transition-colors hover:text-[#D9232E]"
-                    >
-                      <span>LinkedIn</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                </div>
-              </div>
+              <EditableText
+                as="p"
+                value={studio.contactLead}
+                onChange={(next) => onUpdateStudio({contactLead: next})}
+                editMode={editMode}
+                multiline
+                className="text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA]"
+              />
             </div>
 
-            {/* Right Interactive Project Brief Form */}
+            {/* Mode Toggle: Book a Discovery Call vs Send a Project Brief */}
             <div
-              ref={formCardRef}
-              className="relative overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#F6F6F4] p-6 dark:border-[#27272A] dark:bg-[#121215] lg:col-span-7 lg:p-10"
+              role="tablist"
+              aria-label="Contact options"
+              className="inline-flex w-full shrink-0 items-center rounded-xl border border-[#E4E4E7] bg-[#F6F6F4] p-1 dark:border-[#27272A] dark:bg-[#121215] sm:w-auto"
             >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={contactMode === 'call'}
+                onClick={() => setContactMode('call')}
+                className={`inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-medium transition-all sm:flex-initial sm:text-sm ${
+                  contactMode === 'call'
+                    ? 'bg-[#0A0A0A] text-white shadow-xs dark:bg-white dark:text-[#09090B]'
+                    : 'text-[#52525B] hover:text-[#0A0A0A] dark:text-[#A1A1AA] dark:hover:text-white'
+                }`}
+              >
+                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                <span>Book a Discovery Call</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={contactMode === 'brief'}
+                onClick={() => setContactMode('brief')}
+                className={`inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-medium transition-all sm:flex-initial sm:text-sm ${
+                  contactMode === 'brief'
+                    ? 'bg-[#0A0A0A] text-white shadow-xs dark:bg-white dark:text-[#09090B]'
+                    : 'text-[#52525B] hover:text-[#0A0A0A] dark:text-[#A1A1AA] dark:hover:text-white'
+                }`}
+              >
+                <Send className="h-3.5 w-3.5 shrink-0" />
+                <span>Send a Brief</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="border-b border-[#E4E4E7] pb-16 dark:border-[#27272A]">
+            {contactMode === 'call' ? (
+              <div>
+                {/* Full-width 3-column Cal.com Discovery Call Scheduler */}
+                <div className="overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white dark:border-[#27272A] dark:bg-[#101013]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4E7] bg-[#F6F6F4] px-5 py-3.5 dark:border-[#27272A] dark:bg-[#141417]">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#52525B] dark:text-[#A1A1AA]">
+                      <span className="inline-flex items-center gap-1.5 font-medium text-[#0A0A0A] dark:text-[#F4F4F5]">
+                        <span className="h-2 w-2 rounded-full bg-[#D9232E]" />
+                        <span>Step 1: Pick Date & Time</span>
+                      </span>
+                      <span aria-hidden="true">→</span>
+                      <span>Step 2: Share Your Brand Details</span>
+                      <span aria-hidden="true" className="hidden sm:inline">
+                        ·
+                      </span>
+                      <span className="hidden items-center gap-1 sm:inline-flex">
+                        <Video className="h-3.5 w-3.5" />
+                        <span>30 min · Google Meet</span>
+                      </span>
+                    </div>
+                    <a
+                      href={CAL_BOOKING_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#52525B] transition-colors hover:text-[#D9232E] dark:text-[#A1A1AA] dark:hover:text-white"
+                    >
+                      <span>Open full page</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+
+                  <div className="relative w-full">
+                    {!calLoaded && (
+                      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white dark:bg-[#101013]">
+                        <Loader2 className="h-5 w-5 animate-spin text-[#D9232E]" />
+                        <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+                          Loading live availability…
+                        </span>
+                      </div>
+                    )}
+                    <iframe
+                      key={`raund-cal-${theme}`}
+                      src={calEmbedUrl}
+                      title="Schedule a 30-minute discovery call with RAUND"
+                      loading="lazy"
+                      onLoad={() => setCalLoaded(true)}
+                      className="block w-full border-0 bg-transparent transition-opacity duration-300"
+                      style={{
+                        height: `${calHeight}px`,
+                        minHeight: '620px',
+                        opacity: calLoaded ? 1 : 0,
+                      }}
+                      allow="camera; microphone; fullscreen; display-capture"
+                    />
+                  </div>
+                </div>
+
+                {/* Direct Contact Details Strip Below Calendar */}
+                {renderStudioChannels('strip')}
+              </div>
+            ) : (
+              /* Project Brief Split Layout */
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-8">
+                {/* 1st on mobile, Top-Left on desktop */}
+                <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
+                  <div className="space-y-3 rounded-2xl border border-[#E4E4E7] bg-[#F6F6F4] p-6 dark:border-[#27272A] dark:bg-[#121215]">
+                    <div className="text-xs font-medium text-[#D9232E]">
+                      Prefer to talk it through?
+                    </div>
+                    <p className="text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
+                      Book a free 30-minute Google Meet discovery call directly
+                      on {studio.founderName}’s live calendar to walk through
+                      your brand goals, scope, and timeline.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setContactMode('call')}
+                      className="inline-flex items-center gap-2 rounded-md border border-[#D4D4D8] bg-white px-4 py-2 text-xs font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:hover:border-white"
+                    >
+                      <Calendar className="h-3.5 w-3.5" />
+                      <span>Switch to Live Calendar</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* 2nd on mobile, Full Right column on desktop */}
+                <div
+                  ref={formCardRef}
+                  className="relative overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#F6F6F4] p-6 dark:border-[#27272A] dark:bg-[#121215] lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:p-10"
+                >
               <AnimatePresence mode="wait">
                 {submitted ? (
                   <motion.div
@@ -755,7 +937,14 @@ export function ContactFooter({
                 </motion.form>
                 )}
               </AnimatePresence>
-            </div>
+                </div>
+
+                {/* 3rd on mobile, Bottom-Left on desktop */}
+                <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-end">
+                  {renderStudioChannels('stacked')}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Frequently Asked Questions */}

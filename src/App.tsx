@@ -411,6 +411,7 @@ export default function App() {
 
         <ContactFooter
           studio={portfolio.studio}
+          theme={theme}
           editMode={editMode}
           preselectedService={preselectedService}
           onUpdateStudio={updateStudio}
