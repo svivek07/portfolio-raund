@@ -22,13 +22,13 @@ export function AboutAndJournalSection({
   return (
     <section
       id="about"
-      className="border-b border-[#E4E4E7] bg-[#F6F6F4] py-16 dark:border-[#27272A] dark:bg-[#121215] lg:py-24"
+      className="border-b border-[#D6D6D2] bg-[#EFEFED] py-16 dark:border-[#27272A] dark:bg-[#121215] lg:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
         {/* Interactive Reverse-'R' Mark + Brand Philosophy Split */}
-        <div className="grid grid-cols-1 items-stretch gap-10 border-b border-[#E4E4E7] pb-16 dark:border-[#27272A] lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-stretch gap-10 border-b border-[#D6D6D2] pb-16 dark:border-[#27272A] lg:grid-cols-12">
           {/* Left Interactive Mark Showcase */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-white p-8 dark:border-[#27272A] dark:bg-[#18181B] lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-2xl border border-[#D6D6D2] bg-white p-8 shadow-[0_1px_2px_rgba(10,10,10,0.04)] dark:border-[#27272A] dark:bg-[#18181B] dark:shadow-none lg:col-span-5">
             <div className="flex items-center justify-between text-xs text-[#71717A] dark:text-[#A1A1AA]">
               <span>The RAUND Mark</span>
               <span className="font-mono">
@@ -60,7 +60,7 @@ export function AboutAndJournalSection({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E4E4E7] pt-5 dark:border-[#27272A]">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#D6D6D2] pt-5 dark:border-[#27272A]">
               <p className="max-w-xs text-xs leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
                 A reverse ‘R’ inside a circle—flip it in the mirror to reveal
                 the perspective hidden inside the mark.
@@ -126,8 +126,8 @@ export function AboutAndJournalSection({
             </div>
 
             {/* Founder Lockup */}
-            <div className="flex flex-col gap-6 border-t border-[#E4E4E7] pt-8 dark:border-[#27272A] sm:flex-row sm:items-center">
-              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#EEEEF5] dark:border-[#27272A]">
+            <div className="flex flex-col gap-6 border-t border-[#D6D6D2] pt-8 dark:border-[#27272A] sm:flex-row sm:items-center">
+              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-[#D6D6D2] bg-white dark:border-[#27272A]">
                 <EditableMedia
                   src={studio.founderPhotoUrl}
                   alt={studio.founderName}
@@ -167,7 +167,7 @@ export function AboutAndJournalSection({
         </div>
 
         {/* "Design — It's a Direction" & "Designed for You" Editorial Split */}
-        <div className="grid grid-cols-1 gap-10 border-b border-[#E4E4E7] py-14 dark:border-[#27272A] md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-10 border-b border-[#D6D6D2] py-14 dark:border-[#27272A] md:grid-cols-2">
           <div className="space-y-3">
             <div className="text-xs font-medium text-[#D9232E]">
               Why Strategy First
@@ -234,7 +234,7 @@ export function AboutAndJournalSection({
             {studio.designPillars.map((pillar) => (
               <div
                 key={pillar.id}
-                className="flex flex-col gap-3 border-t border-[#D4D4D8] pt-6 dark:border-[#27272A]"
+                className="flex flex-col gap-3 border-t border-[#C8C8C4] pt-6 dark:border-[#27272A]"
               >
                 <span className="font-mono text-sm font-medium text-[#D9232E] tabular-nums">
                   {pillar.number}

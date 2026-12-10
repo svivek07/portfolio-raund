@@ -38,11 +38,11 @@ export function ServicesSection({
   return (
     <section
       id="services"
-      className="border-b border-[#E4E4E7] bg-white py-16 dark:border-[#27272A] dark:bg-[#09090B] lg:py-24"
+      className="border-b border-[#D6D6D2] bg-white py-16 dark:border-[#27272A] dark:bg-[#09090B] lg:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
         {/* Services Intro */}
-        <div className="grid grid-cols-1 gap-8 border-b border-[#E4E4E7] pb-12 dark:border-[#27272A] lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 border-b border-[#D6D6D2] pb-12 dark:border-[#27272A] lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-7">
             <div className="flex items-center gap-2 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
               <span>Services & Capabilities</span>
@@ -71,10 +71,10 @@ export function ServicesSection({
         </div>
 
         {/* 3 Core Services with Real RAUND Visuals */}
-        <div className="mt-12 grid grid-cols-1 gap-10 border-b border-[#E4E4E7] pb-16 dark:border-[#27272A] md:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-10 border-b border-[#D6D6D2] pb-16 dark:border-[#27272A] md:grid-cols-3">
           {studio.services.map((service) => (
             <div key={service.id} className="flex flex-col gap-5">
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-[#F4F4F2] dark:bg-[#141417]">
+              <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-[#D6D6D2] bg-[#EFEFED] dark:border-[#27272A] dark:bg-[#141417]">
                 <EditableMedia
                   src={service.imageUrl}
                   alt={service.title}
@@ -120,7 +120,7 @@ export function ServicesSection({
         </div>
 
         {/* Transparent Starting Packages / Pricing */}
-        <div className="border-b border-[#E4E4E7] py-16 dark:border-[#27272A]">
+        <div className="border-b border-[#D6D6D2] py-16 dark:border-[#27272A]">
           <div className="flex flex-col justify-between gap-6 pb-10 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-2">
               <div className="flex items-center gap-2 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
@@ -136,7 +136,7 @@ export function ServicesSection({
             <div
               role="tablist"
               aria-label="Currency display"
-              className="inline-flex items-center gap-1 self-start rounded-lg bg-[#F6F6F4] p-1 dark:bg-[#141417] sm:self-auto"
+              className="inline-flex items-center gap-1 self-start rounded-lg border border-[#D6D6D2] bg-[#E6E6E3] p-1 dark:border-[#27272A] dark:bg-[#141417] sm:self-auto"
             >
               {(
                 [
@@ -154,7 +154,7 @@ export function ServicesSection({
                   className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     currencyMode === tab.id
                       ? 'bg-white text-[#0A0A0A] shadow-sm dark:bg-[#27272A] dark:text-white'
-                      : 'text-[#52525B] hover:text-[#0A0A0A] dark:text-[#A1A1AA] dark:hover:text-white'
+                      : 'text-[#3F3F46] hover:text-[#0A0A0A] dark:text-[#A1A1AA] dark:hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -171,8 +171,8 @@ export function ServicesSection({
                   key={tier.id}
                   className={`flex flex-col justify-between rounded-2xl border p-8 ${
                     isHighlighted
-                      ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white dark:border-[#D9232E]/60 dark:bg-[#18181B]'
-                      : 'border-[#E4E4E7] bg-[#F6F6F4] text-[#0A0A0A] dark:border-[#27272A] dark:bg-[#121215] dark:text-[#F4F4F5]'
+                      ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white shadow-sm dark:border-[#D9232E]/60 dark:bg-[#18181B]'
+                      : 'border-[#D6D6D2] bg-[#EFEFED] text-[#0A0A0A] shadow-[0_1px_2px_rgba(10,10,10,0.04)] dark:border-[#27272A] dark:bg-[#121215] dark:text-[#F4F4F5] dark:shadow-none'
                   }`}
                 >
                   <div className="space-y-5">
@@ -317,7 +317,7 @@ export function ServicesSection({
         </div>
 
         {/* 4-Step Design Process */}
-        <div className="border-b border-[#E4E4E7] py-16 dark:border-[#27272A]">
+        <div className="border-b border-[#D6D6D2] py-16 dark:border-[#27272A]">
           <div className="mb-10 max-w-2xl space-y-2">
             <div className="flex items-center gap-2 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
               <span>How We Work</span>
@@ -337,7 +337,7 @@ export function ServicesSection({
             {studio.processSteps.map((step) => (
               <div
                 key={step.id}
-                className="flex flex-col gap-3 border-t border-[#E4E4E7] pt-6 dark:border-[#27272A]"
+                className="flex flex-col gap-3 border-t border-[#D6D6D2] pt-6 dark:border-[#27272A]"
               >
                 <span className="font-mono text-2xl font-medium text-[#D9232E] tabular-nums">
                   {step.number}
@@ -398,7 +398,7 @@ export function ServicesSection({
               return (
                 <blockquote
                   key={item.id}
-                  className={`flex flex-col justify-between gap-6 rounded-2xl border border-[#E4E4E7] bg-[#F6F6F4] p-7 dark:border-[#27272A] dark:bg-[#121215] ${
+                  className={`flex flex-col justify-between gap-6 rounded-2xl border border-[#D6D6D2] bg-[#EFEFED] p-7 shadow-[0_1px_2px_rgba(10,10,10,0.04)] dark:border-[#27272A] dark:bg-[#121215] dark:shadow-none ${
                     isOddLast ? 'md:col-span-2' : ''
                   }`}
                 >
@@ -415,8 +415,8 @@ export function ServicesSection({
                   className="text-base leading-relaxed text-[#0A0A0A] dark:text-[#F4F4F5]"
                 />
 
-                <footer className="flex items-center gap-4 border-t border-[#E4E4E7] pt-5 dark:border-[#27272A]">
-                  <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[#E4E4E7] bg-white p-1.5 dark:border-[#3F3F46]">
+                <footer className="flex items-center gap-4 border-t border-[#D6D6D2] pt-5 dark:border-[#27272A]">
+                  <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[#D6D6D2] bg-white p-1.5 dark:border-[#3F3F46]">
                     <EditableMedia
                       src={item.logoUrl}
                       alt={item.company}

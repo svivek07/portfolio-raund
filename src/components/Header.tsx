@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {ArrowRight, Menu, X} from 'lucide-react';
 
 interface HeaderProps {
@@ -30,13 +30,38 @@ export function Header({
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logoFailed, setLogoFailed] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive: true});
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const activeLogoSrc =
     theme === 'dark' ? logoWordmarkWhiteUrl || logoWordmarkUrl : logoWordmarkUrl;
 
+  const glassActive = scrolled || mobileMenuOpen;
+
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E4E4E7] bg-white/95 backdrop-blur-md dark:border-[#27272A] dark:bg-[#09090B]/95">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-8 px-6 lg:px-12">
+    <header className="sticky top-0 z-40 bg-transparent">
+      {/* Seamless multi-layer progressive blurred glass dissolve while scrolling */}
+      <div
+        aria-hidden="true"
+        className={`raund-glass-backdrop transition-opacity duration-300 ${
+          glassActive ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
+        <div className="raund-glass-layer-1" />
+        <div className="raund-glass-layer-2" />
+        <div className="raund-glass-layer-3" />
+        <div className="raund-glass-scrim" />
+      </div>
+
+      <div className="relative z-10 mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-8 px-6 lg:px-12">
         {/* Zone 1: Single brand wordmark element */}
         <a
           href="#top"
@@ -103,7 +128,7 @@ export function Header({
             aria-label={
               mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
             }
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[#0A0A0A] hover:bg-[#F6F6F4] dark:text-[#F4F4F5] dark:hover:bg-[#18181B] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/60 text-[#0A0A0A] backdrop-blur-md transition-colors hover:bg-white/90 dark:border-white/15 dark:bg-white/10 dark:text-[#F4F4F5] dark:hover:bg-white/20 md:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" />
@@ -117,7 +142,7 @@ export function Header({
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-[#E4E4E7] bg-white px-6 py-4 dark:border-[#27272A] dark:bg-[#09090B] md:hidden"
+          className="relative z-10 border-b border-black/8 bg-white/80 px-6 py-4 backdrop-blur-2xl dark:border-white/10 dark:bg-[#09090B]/80 md:hidden"
         >
           <div className="flex flex-col gap-3">
             {NAV_LINKS.map((item) => (

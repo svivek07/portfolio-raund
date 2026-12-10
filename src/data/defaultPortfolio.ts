@@ -43,7 +43,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     "metrics": [
       {
         "id": "m-1",
-        "value": "22+",
+        "value": "15+",
         "label": "Original Brand Marks & Logos"
       },
       {

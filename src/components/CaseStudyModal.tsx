@@ -238,7 +238,7 @@ export function CaseStudyModal({
         className="flex h-full w-full flex-col bg-white text-[#0A0A0A] shadow-2xl dark:bg-[#09090B] dark:text-[#F4F4F5]"
       >
         {/* Top Modal Control Bar */}
-        <div className="relative flex h-16 shrink-0 items-center justify-between gap-6 border-b border-[#E4E4E7] bg-white px-6 dark:border-[#27272A] dark:bg-[#09090B] lg:px-12">
+        <div className="relative flex h-16 shrink-0 items-center justify-between gap-6 border-b border-[#D6D6D2] bg-white px-6 dark:border-[#27272A] dark:bg-[#09090B] lg:px-12">
           <div className="flex min-w-0 items-center gap-3 text-xs text-[#52525B] dark:text-[#A1A1AA]">
             <span className="truncate font-display text-sm font-semibold text-[#0A0A0A] dark:text-[#F4F4F5]">
               {project.title}
@@ -265,7 +265,7 @@ export function CaseStudyModal({
                 className={`rounded-md px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   editMode
                     ? 'bg-[#D9232E] text-white hover:bg-[#B91C25]'
-                    : 'border border-[#E4E4E7] bg-white text-[#0A0A0A] hover:border-[#0A0A0A] dark:border-[#27272A] dark:bg-[#141417] dark:text-[#F4F4F5] dark:hover:border-white'
+                    : 'border border-[#D6D6D2] bg-white text-[#0A0A0A] hover:border-[#0A0A0A] dark:border-[#27272A] dark:bg-[#141417] dark:text-[#F4F4F5] dark:hover:border-white'
                 }`}
               >
                 {editMode ? 'Done Editing' : 'Edit Case Study'}
@@ -345,7 +345,7 @@ export function CaseStudyModal({
           </div>
 
           {/* Primary Full-Width Hero Cover Plate (Uncropped Natural Aspect) */}
-          <div className="w-full overflow-hidden rounded-xl bg-[#F4F4F2] dark:bg-[#141417]">
+          <div className="w-full overflow-hidden rounded-xl bg-[#EFEFED] dark:bg-[#141417]">
             <EditableMedia
               src={project.coverImage}
               alt={project.title}
@@ -363,7 +363,7 @@ export function CaseStudyModal({
           </div>
 
           {/* dzinrstudio-Style Two-Column Project Summary & Segment/Niche Block */}
-          <div className="my-12 space-y-8 border-b border-[#E4E4E7] pb-12 dark:border-[#27272A] lg:my-20 lg:space-y-10 lg:pb-16">
+          <div className="my-12 space-y-8 border-b border-[#D6D6D2] pb-12 dark:border-[#27272A] lg:my-20 lg:space-y-10 lg:pb-16">
             <h2 className="font-display text-2xl font-medium tracking-tight text-[#0A0A0A] dark:text-[#F4F4F5] lg:text-3xl">
               {project.discipline} — {project.sector}
             </h2>
@@ -477,7 +477,7 @@ export function CaseStudyModal({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-6 border-t border-[#E4E4E7] pt-6 text-xs dark:border-[#27272A]">
+                <div className="grid grid-cols-2 gap-6 border-t border-[#D6D6D2] pt-6 text-xs dark:border-[#27272A]">
                   <div className="space-y-1">
                     <div className="text-[#71717A] dark:text-[#A1A1AA]">
                       Credits
@@ -510,7 +510,7 @@ export function CaseStudyModal({
                 </div>
 
                 {project.purchaseLinks && project.purchaseLinks.length > 0 && (
-                  <div className="space-y-2.5 border-t border-[#E4E4E7] pt-6 dark:border-[#27272A]">
+                  <div className="space-y-2.5 border-t border-[#D6D6D2] pt-6 dark:border-[#27272A]">
                     <div className="text-xs font-medium tracking-wider text-[#71717A] uppercase dark:text-[#A1A1AA]">
                       Published Edition · Available Online
                     </div>
@@ -532,7 +532,7 @@ export function CaseStudyModal({
                 )}
 
                 {editMode && (
-                  <div className="grid grid-cols-1 gap-3 border-t border-[#E4E4E7] pt-4 sm:grid-cols-2 dark:border-[#27272A]">
+                  <div className="grid grid-cols-1 gap-3 border-t border-[#D6D6D2] pt-4 sm:grid-cols-2 dark:border-[#27272A]">
                     <div className="space-y-1">
                       <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
                         Archive Color Family
@@ -581,7 +581,7 @@ export function CaseStudyModal({
             {project.blocks.map((block, index) => (
               <div key={block.id} className="relative">
                 {editMode && (
-                  <div className="mb-2.5 flex items-center justify-between rounded-lg bg-[#F6F6F4] px-3 py-1.5 text-xs text-[#52525B] dark:bg-[#141417] dark:text-[#A1A1AA]">
+                  <div className="mb-2.5 flex items-center justify-between rounded-lg bg-[#EFEFED] px-3 py-1.5 text-xs text-[#52525B] dark:bg-[#141417] dark:text-[#A1A1AA]">
                     <span className="font-medium capitalize">
                       {block.type} block
                     </span>
@@ -591,7 +591,7 @@ export function CaseStudyModal({
                         onClick={() => moveBlock(index, -1)}
                         disabled={index === 0}
                         aria-label="Move block up"
-                        className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#E4E4E7] bg-white text-[#0A0A0A] disabled:opacity-35 dark:border-[#27272A] dark:bg-[#18181B] dark:text-white"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#D6D6D2] bg-white text-[#0A0A0A] disabled:opacity-35 dark:border-[#27272A] dark:bg-[#18181B] dark:text-white"
                       >
                         <ArrowUp className="h-3.5 w-3.5" />
                       </button>
@@ -600,7 +600,7 @@ export function CaseStudyModal({
                         onClick={() => moveBlock(index, 1)}
                         disabled={index === project.blocks.length - 1}
                         aria-label="Move block down"
-                        className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#E4E4E7] bg-white text-[#0A0A0A] disabled:opacity-35 dark:border-[#27272A] dark:bg-[#18181B] dark:text-white"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#D6D6D2] bg-white text-[#0A0A0A] disabled:opacity-35 dark:border-[#27272A] dark:bg-[#18181B] dark:text-white"
                       >
                         <ArrowDown className="h-3.5 w-3.5" />
                       </button>
@@ -608,7 +608,7 @@ export function CaseStudyModal({
                         type="button"
                         onClick={() => deleteBlock(block.id)}
                         aria-label="Remove block"
-                        className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#E4E4E7] bg-white text-[#71717A] hover:border-[#D9232E] hover:text-[#D9232E] dark:border-[#27272A] dark:bg-[#18181B]"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#D6D6D2] bg-white text-[#71717A] hover:border-[#D9232E] hover:text-[#D9232E] dark:border-[#27272A] dark:bg-[#18181B]"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -618,7 +618,7 @@ export function CaseStudyModal({
 
                 {block.type === 'image' && (
                   <figure className="space-y-2">
-                    <div className="w-full overflow-hidden rounded-xl bg-[#F4F4F2] dark:bg-[#141417]">
+                    <div className="w-full overflow-hidden rounded-xl bg-[#EFEFED] dark:bg-[#141417]">
                       <EditableMedia
                         src={block.imageUrl || ''}
                         alt={block.imageCaption || project.title}
@@ -667,7 +667,7 @@ export function CaseStudyModal({
                                   : block.diptychAspect === '2/3'
                                     ? 'aspect-[2/3]'
                                     : 'aspect-[16/9]'
-                        } w-full overflow-hidden rounded-xl bg-[#F4F4F2] dark:bg-[#141417]`}
+                        } w-full overflow-hidden rounded-xl bg-[#EFEFED] dark:bg-[#141417]`}
                       >
                         <EditableMedia
                           src={block.imageUrl || ''}
@@ -716,7 +716,7 @@ export function CaseStudyModal({
                                   : block.diptychAspect === '2/3'
                                     ? 'aspect-[2/3]'
                                     : 'aspect-[16/9]'
-                        } w-full overflow-hidden rounded-xl bg-[#F4F4F2] dark:bg-[#141417]`}
+                        } w-full overflow-hidden rounded-xl bg-[#EFEFED] dark:bg-[#141417]`}
                       >
                         <EditableMedia
                           src={block.secondaryImageUrl || ''}
@@ -782,7 +782,7 @@ export function CaseStudyModal({
                       ] as const
                     ).map((slot) => (
                       <figure key={slot.imgKey} className="space-y-2">
-                        <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#F4F4F2] dark:bg-[#141417]">
+                        <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#EFEFED] dark:bg-[#141417]">
                           <EditableMedia
                             src={slot.src}
                             alt={slot.caption || `${project.title} ${slot.sub}`}
@@ -842,7 +842,7 @@ export function CaseStudyModal({
                 )}
 
                 {block.type === 'quote' && (
-                  <blockquote className="mx-auto my-8 max-w-3xl border-y border-[#E4E4E7] py-10 text-center dark:border-[#27272A]">
+                  <blockquote className="mx-auto my-8 max-w-3xl border-y border-[#D6D6D2] py-10 text-center dark:border-[#27272A]">
                     <EditableText
                       as="p"
                       value={block.quote || ''}
@@ -868,7 +868,7 @@ export function CaseStudyModal({
 
           {/* Plug-and-Play Case Study Block & Brand Folder Importer */}
           {editMode && (
-            <div className="mt-14 rounded-2xl border border-dashed border-[#D4D4D8] bg-[#F6F6F4] p-6 dark:border-[#3F3F46] dark:bg-[#121215]">
+            <div className="mt-14 rounded-2xl border border-dashed border-[#D4D4D8] bg-[#EFEFED] p-6 dark:border-[#3F3F46] dark:bg-[#121215]">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
                   <h3 className="font-display text-base font-semibold text-[#0A0A0A] dark:text-[#F4F4F5]">
@@ -974,7 +974,7 @@ export function CaseStudyModal({
 
           {/* dzinrstudio-Style Related Projects Visual Strip */}
           {relatedProjects.length > 0 && (
-            <div className="mt-16 border-t border-[#E4E4E7] pt-12 dark:border-[#27272A]">
+            <div className="mt-16 border-t border-[#D6D6D2] pt-12 dark:border-[#27272A]">
               <h2 className="mb-6 font-display text-2xl font-medium tracking-tight text-[#0A0A0A] dark:text-[#F4F4F5] lg:text-3xl">
                 Related Projects
               </h2>
@@ -986,7 +986,7 @@ export function CaseStudyModal({
                     onClick={() => onSelectProject(rel.id)}
                     className="group space-y-2.5 text-left"
                   >
-                    <div className="aspect-video w-full overflow-hidden rounded-xl bg-[#F4F4F2] dark:bg-[#141417]">
+                    <div className="aspect-video w-full overflow-hidden rounded-xl bg-[#EFEFED] dark:bg-[#141417]">
                       <img
                         src={rel.coverImage}
                         alt={rel.title}
@@ -1009,7 +1009,7 @@ export function CaseStudyModal({
 
           {/* Previous / Next Case Study Navigation */}
           {(prevProject || nextProject) && (
-            <div className="mt-14 grid grid-cols-1 gap-6 border-t border-[#E4E4E7] pt-10 dark:border-[#27272A] sm:grid-cols-2">
+            <div className="mt-14 grid grid-cols-1 gap-6 border-t border-[#D6D6D2] pt-10 dark:border-[#27272A] sm:grid-cols-2">
               {prevProject && (
                 <button
                   type="button"

@@ -1,10 +1,12 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {AnimatePresence, motion} from 'motion/react';
+import Cal, {getCalApi} from '@calcom/embed-react';
 import {
   ArrowUp,
   ArrowUpRight,
   Calendar,
   ChevronDown,
+  Clock,
   Loader2,
   MessageCircle,
   Send,
@@ -15,6 +17,92 @@ import {FaqItem, StudioInfo} from '../types/portfolio';
 import {EditableText} from './EditableText';
 
 const CAL_BOOKING_URL = 'https://cal.com/raund-888/30min';
+const CAL_LINK = 'raund-888/30min';
+const CAL_NAMESPACE = 'raund-discovery';
+
+interface CalBookingConfirmation {
+  attendeeName: string;
+  attendeeEmail: string;
+  formattedTime: string;
+  videoCallUrl: string;
+  title: string;
+}
+
+function formatCalDateTime(iso?: string): string {
+  if (!iso) return '';
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  try {
+    return new Intl.DateTimeFormat('en-IN', {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    }).format(date);
+  } catch {
+    return date.toLocaleString();
+  }
+}
+
+function extractCalBookingDetails(payload: unknown): CalBookingConfirmation {
+  const root = (payload ?? {}) as Record<string, unknown>;
+  const data = (root.data ?? root) as Record<string, unknown>;
+  const booking = (data.booking ?? {}) as Record<string, unknown>;
+  const attendees =
+    (data.attendees as Array<Record<string, unknown>> | undefined) ||
+    (booking.attendees as Array<Record<string, unknown>> | undefined) ||
+    [];
+  const firstAttendee = attendees[0] ?? {};
+  const responses = (data.responses ?? booking.responses ?? {}) as Record<
+    string,
+    {value?: string} | string | undefined
+  >;
+  const readResp = (key: string): string => {
+    const val = responses[key];
+    if (typeof val === 'string') return val;
+    if (val && typeof val === 'object' && typeof val.value === 'string') {
+      return val.value;
+    }
+    return '';
+  };
+
+  const attendeeName = String(
+    firstAttendee.name ||
+      readResp('name') ||
+      data.organizerName ||
+      ''
+  ).trim();
+  const attendeeEmail = String(
+    firstAttendee.email || readResp('email') || ''
+  ).trim();
+  const rawStart = String(
+    data.startTime ||
+      data.date ||
+      booking.startTime ||
+      ''
+  ).trim();
+  const meta = (data.metadata ?? booking.metadata ?? {}) as Record<
+    string,
+    unknown
+  >;
+  const videoCallUrl = String(
+    data.videoCallUrl || meta.videoCallUrl || ''
+  ).trim();
+  const title = String(
+    data.title || booking.title || 'RAUND Discovery Call'
+  ).trim();
+
+  return {
+    attendeeName,
+    attendeeEmail,
+    formattedTime: formatCalDateTime(rawStart),
+    videoCallUrl,
+    title,
+  };
+}
 
 const WEB3FORMS_KEY =
   (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined)?.trim() ||
@@ -66,8 +154,9 @@ export function ContactFooter({
   onUpdateFaq,
 }: ContactFooterProps) {
   const [contactMode, setContactMode] = useState<'call' | 'brief'>('call');
-  const [calLoaded, setCalLoaded] = useState(false);
-  const [calHeight, setCalHeight] = useState(660);
+  const [calBooking, setCalBooking] = useState<CalBookingConfirmation | null>(
+    null
+  );
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -83,33 +172,189 @@ export function ContactFooter({
   );
   const [footerLogoFailed, setFooterLogoFailed] = useState(false);
   const formCardRef = useRef<HTMLDivElement | null>(null);
+  const calCardRef = useRef<HTMLDivElement | null>(null);
+  const calListenersBoundRef = useRef(false);
+  const calScrolledRef = useRef(false);
+
+  const triggerCalCelebration = (rawPayload: unknown) => {
+    const parsed = extractCalBookingDetails(rawPayload);
+    setCalBooking((prev) => {
+      if (!prev) return parsed;
+      return {
+        attendeeName: prev.attendeeName || parsed.attendeeName,
+        attendeeEmail: prev.attendeeEmail || parsed.attendeeEmail,
+        formattedTime: prev.formattedTime || parsed.formattedTime,
+        videoCallUrl: prev.videoCallUrl || parsed.videoCallUrl,
+        title:
+          prev.title && prev.title !== 'RAUND Discovery Call'
+            ? prev.title
+            : parsed.title,
+      };
+    });
+  };
 
   useEffect(() => {
-    setCalLoaded(false);
+    let active = true;
+    (async () => {
+      try {
+        const cal = await getCalApi({namespace: CAL_NAMESPACE});
+        if (!active) return;
+
+        cal('ui', {
+          theme,
+          cssVarsPerTheme: {
+            light: {'cal-brand': '#0A0A0A'},
+            dark: {'cal-brand': '#FFFFFF'},
+          },
+          hideEventTypeDetails: false,
+          layout: 'month_view',
+        });
+
+        if (!calListenersBoundRef.current) {
+          calListenersBoundRef.current = true;
+          const onBooked = (event: {detail?: unknown}) => {
+            triggerCalCelebration(event?.detail);
+          };
+          const onAnyCalEvent = (event: {detail?: Record<string, unknown>}) => {
+            const detail = event?.detail;
+            if (!detail || typeof detail !== 'object') return;
+            const typeStr = String(
+              detail.type || detail.fullType || ''
+            ).toLowerCase();
+            if (typeStr.includes('bookingsuccessful')) {
+              triggerCalCelebration(detail);
+              return;
+            }
+            if (typeStr.includes('routechanged')) {
+              const routeData = detail.data as Record<string, unknown> | string | undefined;
+              const routeStr =
+                typeof routeData === 'string'
+                  ? routeData
+                  : String(routeData?.url || routeData?.path || routeData?.route || '');
+              if (/\/booking\/[^/?#]+/i.test(routeStr)) {
+                triggerCalCelebration(detail);
+              }
+            }
+          };
+          cal('on', {
+            action: 'bookingSuccessfulV2',
+            callback: onBooked,
+          });
+          cal('on', {
+            action: 'bookingSuccessful',
+            callback: onBooked,
+          });
+          cal('on', {
+            action: '*',
+            callback: onAnyCalEvent,
+          });
+        }
+      } catch {
+        // Ignore transient embed init issues; window listeners below still catch booking events
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [theme]);
 
+  // Direct window postMessage + Cal CustomEvent listeners (immune to namespace/StrictMode races)
   useEffect(() => {
-    const handleCalMessage = (event: MessageEvent) => {
+    const isBookingSuccessPayload = (payload: Record<string, unknown>): boolean => {
+      const candidates = [
+        payload.type,
+        payload.fullType,
+        payload.action,
+        payload.method,
+      ]
+        .filter((v): v is string => typeof v === 'string')
+        .map((v) => v.toLowerCase());
+
+      if (candidates.some((c) => c.includes('bookingsuccessful'))) {
+        return true;
+      }
+
+      if (candidates.some((c) => c.includes('routechanged'))) {
+        const d = payload.data as Record<string, unknown> | string | undefined;
+        const routeStr =
+          typeof d === 'string'
+            ? d
+            : String(d?.url || d?.path || d?.route || d?.pathname || '');
+        if (/\/booking\/[^/?#]+/i.test(routeStr)) {
+          return true;
+        }
+      }
+      return false;
+    };
+
+    const handleWindowMessage = (event: MessageEvent) => {
       if (
         typeof event.origin === 'string' &&
-        !event.origin.includes('cal.com')
+        !event.origin.toLowerCase().includes('cal.com')
       ) {
         return;
       }
-      const payload = event.data;
+      let payload: unknown = event.data;
+      if (typeof payload === 'string') {
+        try {
+          payload = JSON.parse(payload);
+        } catch {
+          return;
+        }
+      }
       if (!payload || typeof payload !== 'object') return;
-      const maybeHeight =
-        (payload as {data?: {iframeHeight?: number; height?: number}}).data
-          ?.iframeHeight ??
-        (payload as {data?: {height?: number}}).data?.height ??
-        (payload as {iframeHeight?: number}).iframeHeight;
-      if (typeof maybeHeight === 'number' && maybeHeight > 480) {
-        setCalHeight(Math.min(1100, Math.max(600, Math.ceil(maybeHeight) + 16)));
+      if (isBookingSuccessPayload(payload as Record<string, unknown>)) {
+        triggerCalCelebration(payload);
       }
     };
-    window.addEventListener('message', handleCalMessage);
-    return () => window.removeEventListener('message', handleCalMessage);
+
+    const handleCalCustomEvent = (event: Event) => {
+      const detail = (event as CustomEvent).detail;
+      if (detail && typeof detail === 'object') {
+        if (
+          event.type.toLowerCase().includes('bookingsuccessful') ||
+          isBookingSuccessPayload(detail as Record<string, unknown>)
+        ) {
+          triggerCalCelebration(detail);
+        }
+      }
+    };
+
+    const customEventNames = [
+      `CAL:${CAL_NAMESPACE}:bookingSuccessfulV2`,
+      `CAL:${CAL_NAMESPACE}:bookingSuccessful`,
+      `CAL:${CAL_NAMESPACE}:*`,
+      'CAL::bookingSuccessfulV2',
+      'CAL::bookingSuccessful',
+      'CAL::*',
+    ];
+
+    window.addEventListener('message', handleWindowMessage);
+    customEventNames.forEach((name) =>
+      window.addEventListener(name, handleCalCustomEvent)
+    );
+
+    return () => {
+      window.removeEventListener('message', handleWindowMessage);
+      customEventNames.forEach((name) =>
+        window.removeEventListener(name, handleCalCustomEvent)
+      );
+    };
   }, []);
+
+  useEffect(() => {
+    if (calBooking && !calScrolledRef.current && calCardRef.current) {
+      calScrolledRef.current = true;
+      calCardRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }
+    if (!calBooking) {
+      calScrolledRef.current = false;
+    }
+  }, [calBooking]);
 
   useEffect(() => {
     if (preselectedService) {
@@ -202,14 +447,22 @@ export function ContactFooter({
       )}`
     : '';
 
-  const calEmbedUrl = `${CAL_BOOKING_URL}?embed=true&layout=month_view&theme=${theme}`;
+  const calFirstName =
+    calBooking?.attendeeName.split(/\s+/)[0] || '';
+  const calWhatsappHref = whatsappDigits
+    ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+        `Hi ${studio.founderName}, I just booked a RAUND Discovery Call${
+          calBooking?.formattedTime ? ` for ${calBooking.formattedTime}` : ''
+        }. Looking forward to connecting!`
+      )}`
+    : '';
 
   const renderStudioChannels = (layout: 'stacked' | 'strip') => (
     <div
       className={
         layout === 'strip'
           ? 'grid grid-cols-1 gap-6 pt-8 sm:grid-cols-2 lg:grid-cols-4'
-          : 'grid grid-cols-1 gap-6 border-t border-[#E4E4E7] pt-8 dark:border-[#27272A] sm:grid-cols-2'
+          : 'grid grid-cols-1 gap-6 border-t border-[#D6D6D2] pt-8 dark:border-[#27272A] sm:grid-cols-2'
       }
     >
       <div className="space-y-1">
@@ -375,7 +628,7 @@ export function ContactFooter({
             <div
               role="tablist"
               aria-label="Contact options"
-              className="inline-flex w-full shrink-0 items-center rounded-xl border border-[#E4E4E7] bg-[#F6F6F4] p-1 dark:border-[#27272A] dark:bg-[#121215] sm:w-auto"
+              className="inline-flex w-full shrink-0 items-center rounded-xl border border-[#D6D6D2] bg-[#E6E6E3] p-1 dark:border-[#27272A] dark:bg-[#121215] sm:w-auto"
             >
               <button
                 type="button"
@@ -408,19 +661,30 @@ export function ContactFooter({
             </div>
           </div>
 
-          <div className="border-b border-[#E4E4E7] pb-16 dark:border-[#27272A]">
+          <div className="border-b border-[#D6D6D2] pb-16 dark:border-[#27272A]">
             {contactMode === 'call' ? (
               <div>
-                {/* Full-width 3-column Cal.com Discovery Call Scheduler */}
-                <div className="overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white dark:border-[#27272A] dark:bg-[#101013]">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4E7] bg-[#F6F6F4] px-5 py-3.5 dark:border-[#27272A] dark:bg-[#141417]">
+                {/* Full-width 3-column Cal.com Discovery Call Scheduler + 360° Celebration */}
+                <div
+                  ref={calCardRef}
+                  className="overflow-hidden rounded-2xl border border-[#D6D6D2] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04)] dark:border-[#27272A] dark:bg-[#101013] dark:shadow-none"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D6D6D2] bg-[#EFEFED] px-5 py-3.5 dark:border-[#27272A] dark:bg-[#141417]">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#52525B] dark:text-[#A1A1AA]">
                       <span className="inline-flex items-center gap-1.5 font-medium text-[#0A0A0A] dark:text-[#F4F4F5]">
                         <span className="h-2 w-2 rounded-full bg-[#D9232E]" />
-                        <span>Step 1: Pick Date & Time</span>
+                        <span>
+                          {calBooking
+                            ? 'Discovery Call Confirmed'
+                            : 'Step 1: Pick Date & Time'}
+                        </span>
                       </span>
-                      <span aria-hidden="true">→</span>
-                      <span>Step 2: Share Your Brand Details</span>
+                      {!calBooking && (
+                        <>
+                          <span aria-hidden="true">→</span>
+                          <span>Step 2: Share Your Brand Details</span>
+                        </>
+                      )}
                       <span aria-hidden="true" className="hidden sm:inline">
                         ·
                       </span>
@@ -440,30 +704,355 @@ export function ContactFooter({
                     </a>
                   </div>
 
-                  <div className="relative w-full">
-                    {!calLoaded && (
-                      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white dark:bg-[#101013]">
-                        <Loader2 className="h-5 w-5 animate-spin text-[#D9232E]" />
-                        <span className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
-                          Loading live availability…
-                        </span>
-                      </div>
+                  <AnimatePresence mode="wait">
+                    {calBooking ? (
+                      <motion.div
+                        key="cal-booking-success"
+                        initial={{opacity: 0, y: 20, scale: 0.97}}
+                        animate={{opacity: 1, y: 0, scale: 1}}
+                        exit={{opacity: 0, y: -12}}
+                        transition={{duration: 0.45, ease: [0.22, 1, 0.36, 1]}}
+                        className="relative flex flex-col items-center justify-center gap-6 overflow-hidden bg-[#EFEFED] px-6 py-12 text-center dark:bg-[#121215] sm:px-10 sm:py-16"
+                      >
+                        {/* Ambient radial vermilion glow behind emblem */}
+                        <motion.div
+                          aria-hidden="true"
+                          initial={{opacity: 0, scale: 0.6}}
+                          animate={{
+                            opacity: [0, 0.35, 0.16],
+                            scale: [0.6, 1.25, 1],
+                          }}
+                          transition={{duration: 1.6, ease: 'easeOut'}}
+                          className="pointer-events-none absolute top-8 h-44 w-44 rounded-full bg-[#D9232E] blur-3xl"
+                        />
+
+                        {/* Bespoke RAUND 360° Living Orbital Emblem + Geometric Confetti */}
+                        <div className="relative flex h-28 w-28 items-center justify-center">
+                          {CELEBRATION_CONFETTI.map((piece, idx) => (
+                            <motion.span
+                              key={idx}
+                              aria-hidden="true"
+                              initial={{
+                                x: 0,
+                                y: 0,
+                                scale: 0,
+                                rotate: 0,
+                                opacity: 0,
+                              }}
+                              animate={{
+                                x: [0, piece.x * 0.72, piece.x],
+                                y: [0, -56 - (idx % 4) * 14, piece.y],
+                                scale: [0, 1.2, 1, 0],
+                                rotate: [0, piece.r * 0.6, piece.r],
+                                opacity: [0, 1, 0.95, 0],
+                              }}
+                              transition={{
+                                duration: 2.35,
+                                delay: piece.delay,
+                                ease: [0.18, 0.88, 0.32, 1],
+                              }}
+                              className="pointer-events-none absolute z-20"
+                              style={{
+                                width: piece.w,
+                                height: piece.h,
+                                borderRadius: piece.round ? '9999px' : '2px',
+                                backgroundColor: piece.color,
+                              }}
+                            />
+                          ))}
+
+                          <motion.span
+                            aria-hidden="true"
+                            initial={{scale: 0.55, opacity: 0.85}}
+                            animate={{scale: 2.1, opacity: 0}}
+                            transition={{
+                              duration: 1.4,
+                              repeat: Infinity,
+                              repeatDelay: 2.2,
+                              ease: [0.16, 1, 0.3, 1],
+                            }}
+                            className="pointer-events-none absolute h-16 w-16 rounded-full border-2 border-[#D9232E]"
+                          />
+                          <motion.span
+                            aria-hidden="true"
+                            initial={{scale: 0.65, opacity: 0.5}}
+                            animate={{scale: 2.55, opacity: 0}}
+                            transition={{
+                              duration: 1.7,
+                              delay: 0.2,
+                              repeat: Infinity,
+                              repeatDelay: 1.9,
+                              ease: [0.16, 1, 0.3, 1],
+                            }}
+                            className="pointer-events-none absolute h-16 w-16 rounded-full border border-[#D9232E]/50"
+                          />
+
+                          <motion.svg
+                            viewBox="0 0 112 112"
+                            className="pointer-events-none absolute inset-0 h-28 w-28 text-[#0A0A0A]/25 dark:text-white/25"
+                            animate={{rotate: 360}}
+                            transition={{
+                              duration: 18,
+                              repeat: Infinity,
+                              ease: 'linear',
+                            }}
+                            aria-hidden="true"
+                          >
+                            <circle
+                              cx="56"
+                              cy="56"
+                              r="50"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.25"
+                              strokeDasharray="5 6"
+                            />
+                          </motion.svg>
+
+                          <motion.div
+                            aria-hidden="true"
+                            animate={{rotate: -360}}
+                            transition={{
+                              duration: 6.5,
+                              repeat: Infinity,
+                              ease: 'linear',
+                            }}
+                            className="pointer-events-none absolute inset-0"
+                          >
+                            <span className="absolute top-[3px] left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#D9232E] shadow-sm shadow-[#D9232E]" />
+                          </motion.div>
+
+                          <motion.div
+                            initial={{scale: 0.35, rotate: -22}}
+                            animate={{scale: 1, rotate: 0}}
+                            transition={{
+                              type: 'spring',
+                              stiffness: 280,
+                              damping: 16,
+                              delay: 0.06,
+                            }}
+                            className="relative z-10 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#D9232E] text-white shadow-xl shadow-[#D9232E]/35"
+                          >
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              className="h-8 w-8"
+                              aria-hidden="true"
+                            >
+                              <motion.path
+                                d="M5 12.75L9.75 17.5L19 7.5"
+                                stroke="currentColor"
+                                strokeWidth="2.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                initial={{pathLength: 0}}
+                                animate={{pathLength: 1}}
+                                transition={{
+                                  duration: 0.55,
+                                  delay: 0.25,
+                                  ease: [0.22, 1, 0.36, 1],
+                                }}
+                              />
+                            </svg>
+                          </motion.div>
+                        </div>
+
+                        <motion.div
+                          initial={{opacity: 0, y: 14}}
+                          animate={{opacity: 1, y: 0}}
+                          transition={{duration: 0.5, delay: 0.22}}
+                          className="max-w-xl space-y-3"
+                        >
+                          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D9232E]/25 bg-[#D9232E]/10 px-3 py-1 font-mono text-[11px] font-medium tracking-[0.14em] text-[#D9232E] uppercase">
+                            <Sparkles className="h-3.5 w-3.5" />
+                            <span>
+                              360° Perspective Unlocked · Call Scheduled
+                            </span>
+                          </div>
+                          <h3 className="font-display text-2xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#F4F4F5] sm:text-3xl">
+                            {calFirstName
+                              ? `Bravo, ${calFirstName} — your discovery call is locked in.`
+                              : 'You’re locked in — your brand’s next chapter starts now.'}
+                          </h3>
+                          <p className="text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA] sm:text-base">
+                            Your 30-minute{' '}
+                            <span className="font-medium text-[#0A0A0A] dark:text-[#F4F4F5]">
+                              {calBooking.title}
+                            </span>{' '}
+                            with{' '}
+                            <span className="font-medium text-[#0A0A0A] dark:text-[#F4F4F5]">
+                              {studio.founderName}
+                            </span>{' '}
+                            is confirmed. A calendar invite and Google Meet link
+                            have been sent
+                            {calBooking.attendeeEmail ? (
+                              <>
+                                {' '}
+                                to{' '}
+                                <span className="font-medium text-[#0A0A0A] dark:text-[#F4F4F5]">
+                                  {calBooking.attendeeEmail}
+                                </span>
+                              </>
+                            ) : (
+                              ' to your inbox'
+                            )}
+                            .
+                          </p>
+                        </motion.div>
+
+                        {calBooking.formattedTime && (
+                          <motion.div
+                            initial={{opacity: 0, y: 10}}
+                            animate={{opacity: 1, y: 0}}
+                            transition={{duration: 0.4, delay: 0.3}}
+                            className="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-xl border border-[#D6D6D2] bg-white px-4 py-2.5 text-xs font-medium text-[#0A0A0A] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#F4F4F5]"
+                          >
+                            <span className="inline-flex items-center gap-1.5">
+                              <Clock className="h-3.5 w-3.5 text-[#D9232E]" />
+                              <span>{calBooking.formattedTime}</span>
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              className="text-[#A1A1AA]"
+                            >
+                              ·
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 text-[#52525B] dark:text-[#A1A1AA]">
+                              <Video className="h-3.5 w-3.5" />
+                              <span>30 min · Google Meet</span>
+                            </span>
+                          </motion.div>
+                        )}
+
+                        <motion.div
+                          initial={{opacity: 0, y: 14}}
+                          animate={{opacity: 1, y: 0}}
+                          transition={{duration: 0.45, delay: 0.36}}
+                          className="relative w-full max-w-2xl border-y border-[#D6D6D2] py-5 text-left dark:border-[#27272A]"
+                        >
+                          <motion.div
+                            aria-hidden="true"
+                            initial={{scaleX: 0}}
+                            animate={{scaleX: 1}}
+                            transition={{
+                              duration: 0.9,
+                              delay: 0.45,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                            className="absolute top-0 left-0 h-[2px] w-full origin-left bg-gradient-to-r from-[#D9232E] via-[#F59E0B] to-[#D9232E]/20"
+                          />
+                          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                            {[
+                              {
+                                step: '01 · CONFIRMED',
+                                title: 'Invite Sent',
+                                desc: 'Google Calendar & Meet link emailed',
+                                active: true,
+                              },
+                              {
+                                step: '02 · BEFORE WE MEET',
+                                title: 'Studio Prep',
+                                desc: 'Reviewing your brand notes & goals',
+                                active: false,
+                              },
+                              {
+                                step: '03 · LIVE SESSION',
+                                title: '30-Min Brand Read',
+                                desc: 'Clear direction on logo, identity & scope',
+                                active: false,
+                              },
+                            ].map((item, idx) => (
+                              <motion.div
+                                key={item.step}
+                                initial={{opacity: 0, y: 10}}
+                                animate={{opacity: 1, y: 0}}
+                                transition={{
+                                  duration: 0.38,
+                                  delay: 0.48 + idx * 0.1,
+                                }}
+                                className="space-y-0.5"
+                              >
+                                <div
+                                  className={`font-mono text-[10px] font-semibold tracking-wider ${
+                                    item.active
+                                      ? 'text-[#D9232E]'
+                                      : 'text-[#71717A] dark:text-[#A1A1AA]'
+                                  }`}
+                                >
+                                  {item.step}
+                                </div>
+                                <div className="text-xs font-semibold text-[#0A0A0A] dark:text-[#F4F4F5]">
+                                  {item.title}
+                                </div>
+                                <div className="text-xs text-[#71717A] dark:text-[#A1A1AA]">
+                                  {item.desc}
+                                </div>
+                              </motion.div>
+                            ))}
+                          </div>
+                        </motion.div>
+
+                        <motion.div
+                          initial={{opacity: 0, y: 10}}
+                          animate={{opacity: 1, y: 0}}
+                          transition={{duration: 0.4, delay: 0.65}}
+                          className="flex flex-wrap items-center justify-center gap-3 pt-1"
+                        >
+                          {calBooking.videoCallUrl && (
+                            <a
+                              href={calBooking.videoCallUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded-md bg-[#D9232E] px-4 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#B91C25]"
+                            >
+                              <Video className="h-3.5 w-3.5" />
+                              <span>Google Meet Link</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </a>
+                          )}
+                          {calWhatsappHref && (
+                            <a
+                              href={calWhatsappHref}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded-md bg-[#0A0A0A] px-4 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#D9232E] dark:bg-white dark:text-[#09090B] dark:hover:bg-[#D9232E] dark:hover:text-white"
+                            >
+                              <MessageCircle className="h-3.5 w-3.5" />
+                              <span>Optional: Chat on WhatsApp</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </a>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => setCalBooking(null)}
+                            className="rounded-md border border-[#C8C8C4] bg-white px-4 py-2.5 text-xs font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:hover:border-white"
+                          >
+                            Book Another Time
+                          </button>
+                        </motion.div>
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="cal-inline-scheduler"
+                        initial={{opacity: 0}}
+                        animate={{opacity: 1}}
+                        exit={{opacity: 0}}
+                        transition={{duration: 0.25}}
+                        className="w-full p-2 sm:p-4"
+                      >
+                        <Cal
+                          namespace={CAL_NAMESPACE}
+                          calOrigin="https://cal.com"
+                          calLink={CAL_LINK}
+                          className="w-full min-h-[580px] overflow-auto"
+                          config={{
+                            layout: 'month_view',
+                            theme,
+                          }}
+                        />
+                      </motion.div>
                     )}
-                    <iframe
-                      key={`raund-cal-${theme}`}
-                      src={calEmbedUrl}
-                      title="Schedule a 30-minute discovery call with RAUND"
-                      loading="lazy"
-                      onLoad={() => setCalLoaded(true)}
-                      className="block w-full border-0 bg-transparent transition-opacity duration-300"
-                      style={{
-                        height: `${calHeight}px`,
-                        minHeight: '620px',
-                        opacity: calLoaded ? 1 : 0,
-                      }}
-                      allow="camera; microphone; fullscreen; display-capture"
-                    />
-                  </div>
+                  </AnimatePresence>
                 </div>
 
                 {/* Direct Contact Details Strip Below Calendar */}
@@ -474,7 +1063,7 @@ export function ContactFooter({
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-8">
                 {/* 1st on mobile, Top-Left on desktop */}
                 <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
-                  <div className="space-y-3 rounded-2xl border border-[#E4E4E7] bg-[#F6F6F4] p-6 dark:border-[#27272A] dark:bg-[#121215]">
+                  <div className="space-y-3 rounded-2xl border border-[#D6D6D2] bg-[#EFEFED] p-6 shadow-[0_1px_2px_rgba(10,10,10,0.04)] dark:border-[#27272A] dark:bg-[#121215] dark:shadow-none">
                     <div className="text-xs font-medium text-[#D9232E]">
                       Prefer to talk it through?
                     </div>
@@ -486,7 +1075,7 @@ export function ContactFooter({
                     <button
                       type="button"
                       onClick={() => setContactMode('call')}
-                      className="inline-flex items-center gap-2 rounded-md border border-[#D4D4D8] bg-white px-4 py-2 text-xs font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:hover:border-white"
+                      className="inline-flex items-center gap-2 rounded-md border border-[#C8C8C4] bg-white px-4 py-2 text-xs font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:hover:border-white"
                     >
                       <Calendar className="h-3.5 w-3.5" />
                       <span>Switch to Live Calendar</span>
@@ -497,7 +1086,7 @@ export function ContactFooter({
                 {/* 2nd on mobile, Full Right column on desktop */}
                 <div
                   ref={formCardRef}
-                  className="relative overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#F6F6F4] p-6 dark:border-[#27272A] dark:bg-[#121215] lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:p-10"
+                  className="relative overflow-hidden rounded-2xl border border-[#D6D6D2] bg-[#EFEFED] p-6 shadow-[0_1px_2px_rgba(10,10,10,0.04)] dark:border-[#27272A] dark:bg-[#121215] dark:shadow-none lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:p-10"
                 >
               <AnimatePresence mode="wait">
                 {submitted ? (
@@ -688,7 +1277,7 @@ export function ContactFooter({
                       initial={{opacity: 0, y: 14}}
                       animate={{opacity: 1, y: 0}}
                       transition={{duration: 0.45, delay: 0.36}}
-                      className="relative w-full border-y border-[#E4E4E7] py-5 text-left dark:border-[#27272A]"
+                      className="relative w-full border-y border-[#D6D6D2] py-5 text-left dark:border-[#27272A]"
                     >
                       <motion.div
                         aria-hidden="true"
@@ -783,7 +1372,7 @@ export function ContactFooter({
                           setSocialLink('');
                           setMessage('');
                         }}
-                        className="rounded-md border border-[#D4D4D8] bg-white px-4 py-2.5 text-xs font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:hover:border-white"
+                        className="rounded-md border border-[#C8C8C4] bg-white px-4 py-2.5 text-xs font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:hover:border-white"
                       >
                         Send Another Brief
                       </button>
@@ -810,7 +1399,7 @@ export function ContactFooter({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your full name"
-                        className="h-11 w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                        className="h-11 w-full rounded-lg border border-[#C8C8C4] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
                       />
                     </label>
 
@@ -824,7 +1413,7 @@ export function ContactFooter({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@company.com"
-                        className="h-11 w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                        className="h-11 w-full rounded-lg border border-[#C8C8C4] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
                       />
                     </label>
                   </div>
@@ -839,7 +1428,7 @@ export function ContactFooter({
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="Brand or organization"
-                        className="h-11 w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                        className="h-11 w-full rounded-lg border border-[#C8C8C4] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
                       />
                     </label>
 
@@ -852,7 +1441,7 @@ export function ContactFooter({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 ..."
-                        className="h-11 w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                        className="h-11 w-full rounded-lg border border-[#C8C8C4] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
                       />
                     </label>
                   </div>
@@ -865,7 +1454,7 @@ export function ContactFooter({
                       <select
                         value={service}
                         onChange={(e) => setService(e.target.value)}
-                        className="h-11 w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 text-sm text-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                        className="h-11 w-full rounded-lg border border-[#C8C8C4] bg-white px-3.5 text-sm text-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
                       >
                         {SERVICE_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>
@@ -884,7 +1473,7 @@ export function ContactFooter({
                         value={socialLink}
                         onChange={(e) => setSocialLink(e.target.value)}
                         placeholder="https://..."
-                        className="h-11 w-full rounded-lg border border-[#D4D4D8] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                        className="h-11 w-full rounded-lg border border-[#C8C8C4] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
                       />
                     </label>
                   </div>
@@ -899,7 +1488,7 @@ export function ContactFooter({
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Share your brand vision, target audience, timeline, and any visual references..."
-                      className="w-full resize-y rounded-lg border border-[#D4D4D8] bg-white px-3.5 py-3 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                      className="w-full resize-y rounded-lg border border-[#C8C8C4] bg-white px-3.5 py-3 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
                     />
                   </label>
 
@@ -959,7 +1548,7 @@ export function ContactFooter({
                 </h3>
               </div>
 
-              <div className="divide-y divide-[#E4E4E7] border-y border-[#E4E4E7] dark:divide-[#27272A] dark:border-[#27272A] lg:col-span-8">
+              <div className="divide-y divide-[#D6D6D2] border-y border-[#D6D6D2] dark:divide-[#27272A] dark:border-[#27272A] lg:col-span-8">
                 {studio.faqs.map((faq) => {
                   const isOpen = openFaqId === faq.id || editMode;
                   return (

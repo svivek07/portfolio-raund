@@ -86,6 +86,11 @@ export function mergePortfolioWithDefaults(
           founderPhotoUrl: defaults.studio.founderPhotoUrl,
         }
       : {}),
+    metrics: (saved.studio.metrics || defaults.studio.metrics).map((m) =>
+      m.id === 'm-1' && (m.value === '22+' || m.value === '15')
+        ? {...m, value: '15+'}
+        : m
+    ),
     testimonials: [...savedTestimonials, ...missingTestimonials],
   };
 

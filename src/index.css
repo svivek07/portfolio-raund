@@ -7,8 +7,8 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --color-ink: #0a0a0a;
   --color-muted: #52525b;
-  --color-stone-surface: #f6f6f4;
-  --color-hairline: #e4e4e7;
+  --color-stone-surface: #efefed;
+  --color-hairline: #d6d6d2;
   --color-vermilion: #d9232e;
   --color-vermilion-dark: #b91c25;
 }
@@ -99,6 +99,82 @@
 .raund-eq-playing .raund-eq-bar:nth-child(5) {
   animation-delay: 210ms;
   animation-duration: 0.88s;
+}
+
+/* Progressive feathered blurred glass header (DeepMind-style seamless scroll dissolve) */
+.raund-glass-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7.25rem;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.raund-glass-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(255, 255, 255, 0.52) 48%,
+    rgba(255, 255, 255, 0.14) 78%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+html.dark .raund-glass-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(9, 9, 11, 0.84) 0%,
+    rgba(9, 9, 11, 0.52) 48%,
+    rgba(9, 9, 11, 0.14) 78%,
+    rgba(9, 9, 11, 0) 100%
+  );
+}
+
+.raund-glass-layer-1,
+.raund-glass-layer-2,
+.raund-glass-layer-3 {
+  position: absolute;
+  inset: 0;
+}
+
+.raund-glass-layer-1 {
+  backdrop-filter: blur(4px) saturate(135%);
+  -webkit-backdrop-filter: blur(4px) saturate(135%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    transparent 100%
+  );
+}
+
+.raund-glass-layer-2 {
+  backdrop-filter: blur(11px) saturate(150%);
+  -webkit-backdrop-filter: blur(11px) saturate(150%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 86%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 50%,
+    transparent 86%
+  );
+}
+
+.raund-glass-layer-3 {
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 36%, transparent 70%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 36%,
+    transparent 70%
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {

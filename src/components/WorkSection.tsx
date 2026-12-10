@@ -156,13 +156,13 @@ export function WorkSection({
   return (
     <section
       id="projects"
-      className="border-b border-[#E4E4E7] bg-white py-16 dark:border-[#27272A] dark:bg-[#09090B] lg:py-24"
+      className="border-b border-[#D6D6D2] bg-white py-16 dark:border-[#27272A] dark:bg-[#09090B] lg:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
         {/* Pentagram-Inspired Interactive Sentence Filter */}
         <div
           ref={dropdownRef}
-          className="border-b border-[#E4E4E7] pb-10 dark:border-[#27272A] lg:pb-12"
+          className="border-b border-[#D6D6D2] pb-10 dark:border-[#27272A] lg:pb-12"
         >
           <div className="mb-3 flex items-center gap-2 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
             <span>Concepts to Creation</span>
@@ -200,7 +200,7 @@ export function WorkSection({
                 </button>
 
                 {openDropdown === 'discipline' && (
-                  <div className="absolute left-0 top-full z-30 mt-3 w-64 rounded-xl border border-[#E4E4E7] bg-white p-2 shadow-xl dark:border-[#27272A] dark:bg-[#141417]">
+                  <div className="absolute left-0 top-full z-30 mt-3 w-64 rounded-xl border border-[#D6D6D2] bg-white p-2 shadow-xl dark:border-[#27272A] dark:bg-[#141417]">
                     <button
                       type="button"
                       onClick={() => {
@@ -209,8 +209,8 @@ export function WorkSection({
                       }}
                       className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left font-sans text-sm transition-colors ${
                         selectedDiscipline === 'all'
-                          ? 'bg-[#F6F6F4] font-semibold text-[#D9232E] dark:bg-[#27272A]'
-                          : 'text-[#0A0A0A] hover:bg-[#F6F6F4] dark:text-[#F4F4F5] dark:hover:bg-[#1F1F23]'
+                          ? 'bg-[#EFEFED] font-semibold text-[#D9232E] dark:bg-[#27272A]'
+                          : 'text-[#0A0A0A] hover:bg-[#EFEFED] dark:text-[#F4F4F5] dark:hover:bg-[#1F1F23]'
                       }`}
                     >
                       <span>Everything (All Disciplines)</span>
@@ -225,8 +225,8 @@ export function WorkSection({
                         }}
                         className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left font-sans text-sm transition-colors ${
                           selectedDiscipline === disc
-                            ? 'bg-[#F6F6F4] font-semibold text-[#D9232E] dark:bg-[#27272A]'
-                            : 'text-[#0A0A0A] hover:bg-[#F6F6F4] dark:text-[#F4F4F5] dark:hover:bg-[#1F1F23]'
+                            ? 'bg-[#EFEFED] font-semibold text-[#D9232E] dark:bg-[#27272A]'
+                            : 'text-[#0A0A0A] hover:bg-[#EFEFED] dark:text-[#F4F4F5] dark:hover:bg-[#1F1F23]'
                         }`}
                       >
                         <span>{disc}</span>
@@ -262,7 +262,7 @@ export function WorkSection({
                 </button>
 
                 {openDropdown === 'sector' && (
-                  <div className="absolute left-0 top-full z-30 mt-3 w-64 rounded-xl border border-[#E4E4E7] bg-white p-2 shadow-xl dark:border-[#27272A] dark:bg-[#141417]">
+                  <div className="absolute left-0 top-full z-30 mt-3 w-64 rounded-xl border border-[#D6D6D2] bg-white p-2 shadow-xl dark:border-[#27272A] dark:bg-[#141417]">
                     <button
                       type="button"
                       onClick={() => {
@@ -271,8 +271,8 @@ export function WorkSection({
                       }}
                       className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left font-sans text-sm transition-colors ${
                         selectedSector === 'all'
-                          ? 'bg-[#F6F6F4] font-semibold text-[#D9232E] dark:bg-[#27272A]'
-                          : 'text-[#0A0A0A] hover:bg-[#F6F6F4] dark:text-[#F4F4F5] dark:hover:bg-[#1F1F23]'
+                          ? 'bg-[#EFEFED] font-semibold text-[#D9232E] dark:bg-[#27272A]'
+                          : 'text-[#0A0A0A] hover:bg-[#EFEFED] dark:text-[#F4F4F5] dark:hover:bg-[#1F1F23]'
                       }`}
                     >
                       <span>Every Industry (All Sectors)</span>
@@ -287,8 +287,8 @@ export function WorkSection({
                         }}
                         className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left font-sans text-sm transition-colors ${
                           selectedSector === sec
-                            ? 'bg-[#F6F6F4] font-semibold text-[#D9232E] dark:bg-[#27272A]'
-                            : 'text-[#0A0A0A] hover:bg-[#F6F6F4] dark:text-[#F4F4F5] dark:hover:bg-[#1F1F23]'
+                            ? 'bg-[#EFEFED] font-semibold text-[#D9232E] dark:bg-[#27272A]'
+                            : 'text-[#0A0A0A] hover:bg-[#EFEFED] dark:text-[#F4F4F5] dark:hover:bg-[#1F1F23]'
                         }`}
                       >
                         <span>{sec}</span>
@@ -310,7 +310,7 @@ export function WorkSection({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search projects..."
                   aria-label="Search projects"
-                  className="h-10 w-52 rounded-lg border border-[#E4E4E7] bg-[#F6F6F4] pl-9 pr-8 text-sm text-[#0A0A0A] placeholder:text-[#71717A] focus:border-[#0A0A0A] focus:bg-white focus:outline-none dark:border-[#27272A] dark:bg-[#141417] dark:text-[#F4F4F5] dark:focus:border-[#F4F4F5] dark:focus:bg-[#18181B]"
+                  className="h-10 w-52 rounded-lg border border-[#D6D6D2] bg-[#EFEFED] pl-9 pr-8 text-sm text-[#0A0A0A] placeholder:text-[#71717A] focus:border-[#0A0A0A] focus:bg-white focus:outline-none dark:border-[#27272A] dark:bg-[#141417] dark:text-[#F4F4F5] dark:focus:border-[#F4F4F5] dark:focus:bg-[#18181B]"
                 />
                 {searchQuery && (
                   <button
@@ -327,7 +327,7 @@ export function WorkSection({
               <div
                 role="tablist"
                 aria-label="Portfolio layout view"
-                className="inline-flex items-center gap-1 rounded-lg bg-[#F6F6F4] p-1 dark:bg-[#141417]"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#D6D6D2] bg-[#E6E6E3] p-1 dark:border-transparent dark:bg-[#141417]"
               >
                 <button
                   type="button"
@@ -365,7 +365,7 @@ export function WorkSection({
           {isExpanded && (
             <div
               id="archive"
-              className="mt-7 flex flex-col gap-3 border-t border-[#E4E4E7] pt-6 dark:border-[#27272A] lg:flex-row lg:items-center lg:justify-between"
+              className="mt-7 flex flex-col gap-3 border-t border-[#D6D6D2] pt-6 dark:border-[#27272A] lg:flex-row lg:items-center lg:justify-between"
             >
               <div className="flex items-center gap-2 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
                 <span>Visual Archive</span>
@@ -384,7 +384,7 @@ export function WorkSection({
                   className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     selectedColor === 'all'
                       ? 'bg-[#0A0A0A] text-white dark:bg-white dark:text-[#09090B]'
-                      : 'border border-[#E4E4E7] bg-white text-[#52525B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] dark:border-[#27272A] dark:bg-[#141417] dark:text-[#A1A1AA] dark:hover:border-white dark:hover:text-white'
+                      : 'border border-[#D6D6D2] bg-white text-[#52525B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] dark:border-[#27272A] dark:bg-[#141417] dark:text-[#A1A1AA] dark:hover:border-white dark:hover:text-white'
                   }`}
                 >
                   All Tones
@@ -402,7 +402,7 @@ export function WorkSection({
                       className={`inline-flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
                         active
                           ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white dark:border-white dark:bg-white dark:text-[#09090B]'
-                          : 'border-[#E4E4E7] bg-white text-[#0A0A0A] hover:border-[#0A0A0A] dark:border-[#27272A] dark:bg-[#141417] dark:text-[#F4F4F5] dark:hover:border-white'
+                          : 'border-[#D6D6D2] bg-white text-[#0A0A0A] hover:border-[#0A0A0A] dark:border-[#27272A] dark:bg-[#141417] dark:text-[#F4F4F5] dark:hover:border-white'
                       }`}
                     >
                       <span
@@ -522,7 +522,7 @@ export function WorkSection({
                     onClick={() => {
                       if (!editMode) onOpenProject(project.id);
                     }}
-                    className={`relative overflow-hidden rounded-2xl bg-[#F4F4F2] dark:bg-[#141417] ${aspectClass} ${
+                    className={`relative overflow-hidden rounded-2xl bg-[#EFEFED] dark:bg-[#141417] ${aspectClass} ${
                       !editMode ? 'cursor-pointer' : ''
                     }`}
                   >
@@ -561,7 +561,7 @@ export function WorkSection({
                           type="button"
                           onClick={() => onOpenProject(project.id)}
                           aria-label={`Open case study ${project.title}`}
-                          className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#52525B] transition-colors hover:bg-[#F6F6F4] hover:text-[#D9232E] dark:text-[#A1A1AA] dark:hover:bg-[#18181B]"
+                          className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#52525B] transition-colors hover:bg-[#EFEFED] hover:text-[#D9232E] dark:text-[#A1A1AA] dark:hover:bg-[#18181B]"
                         >
                           <ArrowUpRight className="h-4 w-4" />
                         </button>
@@ -592,12 +592,12 @@ export function WorkSection({
 
                     {/* Edit Mode Card Layout, Size, Alignment & Reorder Controls */}
                     {editMode && (
-                      <div className="mt-2 space-y-2.5 rounded-xl border border-[#E4E4E7] bg-[#F6F6F4] p-3 text-xs dark:border-[#27272A] dark:bg-[#141417]">
+                      <div className="mt-2 space-y-2.5 rounded-xl border border-[#D6D6D2] bg-[#EFEFED] p-3 text-xs dark:border-[#27272A] dark:bg-[#141417]">
                         {/* Row 1: Drag, Reorder Arrows, Hero, Case Study, Delete */}
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span
                             title="Drag card to reorder"
-                            className="inline-flex h-7 cursor-grab items-center gap-1 rounded border border-[#E4E4E7] bg-white px-2 text-[11px] font-medium text-[#52525B] active:cursor-grabbing dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA]"
+                            className="inline-flex h-7 cursor-grab items-center gap-1 rounded border border-[#D6D6D2] bg-white px-2 text-[11px] font-medium text-[#52525B] active:cursor-grabbing dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA]"
                           >
                             <GripVertical className="h-3.5 w-3.5" />
                             <span>Drag</span>
@@ -614,7 +614,7 @@ export function WorkSection({
                             }}
                             disabled={idx === 0}
                             title="Move earlier"
-                            className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#E4E4E7] bg-white text-[#0A0A0A] hover:border-[#0A0A0A] disabled:opacity-35 dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:hover:border-white"
+                            className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#D6D6D2] bg-white text-[#0A0A0A] hover:border-[#0A0A0A] disabled:opacity-35 dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:hover:border-white"
                           >
                             <ArrowLeft className="h-3.5 w-3.5" />
                           </button>
@@ -630,7 +630,7 @@ export function WorkSection({
                             }}
                             disabled={idx === visibleProjects.length - 1}
                             title="Move later"
-                            className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#E4E4E7] bg-white text-[#0A0A0A] hover:border-[#0A0A0A] disabled:opacity-35 dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:hover:border-white"
+                            className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#D6D6D2] bg-white text-[#0A0A0A] hover:border-[#0A0A0A] disabled:opacity-35 dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:hover:border-white"
                           >
                             <ArrowRight className="h-3.5 w-3.5" />
                           </button>
@@ -644,7 +644,7 @@ export function WorkSection({
                             className={`inline-flex h-7 items-center gap-1 rounded border px-2 text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 ${
                               project.featuredInHero
                                 ? 'border-[#D9232E] bg-[#D9232E]/10 text-[#D9232E]'
-                                : 'border-[#E4E4E7] bg-white text-[#52525B] hover:border-[#0A0A0A] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA] dark:hover:border-white'
+                                : 'border-[#D6D6D2] bg-white text-[#52525B] hover:border-[#0A0A0A] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA] dark:hover:border-white'
                             }`}
                           >
                             <Star className="h-3 w-3" />
@@ -661,14 +661,14 @@ export function WorkSection({
                             type="button"
                             onClick={() => onDeleteProject(project.id)}
                             aria-label={`Delete ${project.title}`}
-                            className="ml-auto inline-flex h-7 w-7 items-center justify-center rounded border border-[#E4E4E7] bg-white text-[#71717A] hover:border-[#D9232E] hover:text-[#D9232E] dark:border-[#27272A] dark:bg-[#18181B]"
+                            className="ml-auto inline-flex h-7 w-7 items-center justify-center rounded border border-[#D6D6D2] bg-white text-[#71717A] hover:border-[#D9232E] hover:text-[#D9232E] dark:border-[#27272A] dark:bg-[#18181B]"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
                         </div>
 
                         {/* Row 2: Column Width & Card Height/Aspect */}
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-[#E4E4E7] pt-2 dark:border-[#27272A]">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-[#D6D6D2] pt-2 dark:border-[#27272A]">
                           <div className="flex items-center gap-1">
                             <span className="text-[11px] font-medium text-[#71717A] dark:text-[#A1A1AA]">
                               Width:
@@ -739,7 +739,7 @@ export function WorkSection({
                         </div>
 
                         {/* Row 3: Image Crop Alignment & Fill/Fit */}
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-[#E4E4E7] pt-2 dark:border-[#27272A]">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-[#D6D6D2] pt-2 dark:border-[#27272A]">
                           <div className="flex items-center gap-1">
                             <span className="text-[11px] font-medium text-[#71717A] dark:text-[#A1A1AA]">
                               Align:
@@ -813,7 +813,7 @@ export function WorkSection({
               <button
                 type="button"
                 onClick={onAddProject}
-                className="flex min-h-[300px] flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-[#D4D4D8] bg-[#F6F6F4]/60 p-8 text-center transition-colors hover:border-[#D9232E] hover:bg-[#F6F6F4] dark:border-[#3F3F46] dark:bg-[#121215]/70 dark:hover:border-[#D9232E]"
+                className="flex min-h-[300px] flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-[#C8C8C4] bg-[#EFEFED]/70 p-8 text-center transition-colors hover:border-[#D9232E] hover:bg-[#EFEFED] dark:border-[#3F3F46] dark:bg-[#121215]/70 dark:hover:border-[#D9232E]"
               >
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#0A0A0A] shadow-sm dark:bg-[#27272A] dark:text-white">
                   <Plus className="h-5 w-5" />
@@ -847,7 +847,7 @@ export function WorkSection({
               <div className="col-span-2 text-right">Sector</div>
             </div>
 
-            <div className="divide-y divide-[#E4E4E7] dark:divide-[#27272A]">
+            <div className="divide-y divide-[#D6D6D2] dark:divide-[#27272A]">
               {visibleProjects.map((project) => (
                 <button
                   key={project.id}
@@ -855,7 +855,7 @@ export function WorkSection({
                   onClick={() => onOpenProject(project.id)}
                   onMouseEnter={() => setHoveredProject(project)}
                   onFocus={() => setHoveredProject(project)}
-                  className="group grid w-full grid-cols-1 items-center gap-2 py-5 text-left transition-colors hover:bg-[#F6F6F4] dark:hover:bg-[#141417] md:grid-cols-12 md:gap-4 md:px-2"
+                  className="group grid w-full grid-cols-1 items-center gap-2 py-5 text-left transition-colors hover:bg-[#EFEFED] dark:hover:bg-[#141417] md:grid-cols-12 md:gap-4 md:px-2"
                 >
                   <div className="font-mono text-xs text-[#71717A] tabular-nums md:col-span-1">
                     {project.year}
@@ -911,7 +911,7 @@ export function WorkSection({
 
         {/* Show More Projects / Full Chromatic Archive Toggle */}
         {!editMode && filteredProjects.length > INITIAL_VISIBLE_COUNT && (
-          <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#E4E4E7] pt-10 dark:border-[#27272A] sm:flex-row">
+          <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#D6D6D2] pt-10 dark:border-[#27272A] sm:flex-row">
             <div className="text-center sm:text-left">
               <p className="font-mono text-xs text-[#71717A] tabular-nums dark:text-[#A1A1AA]">
                 Showing {visibleProjects.length} of {filteredProjects.length}{' '}
@@ -941,7 +941,7 @@ export function WorkSection({
                   setShowAllProjects(false);
                   setSelectedColor('all');
                 }}
-                className="inline-flex items-center gap-2 rounded-md border border-[#E4E4E7] bg-white px-5 py-2.5 text-sm font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] dark:border-[#27272A] dark:bg-[#141417] dark:text-[#F4F4F5] dark:hover:border-white whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 rounded-md border border-[#D6D6D2] bg-white px-5 py-2.5 text-sm font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] dark:border-[#27272A] dark:bg-[#141417] dark:text-[#F4F4F5] dark:hover:border-white whitespace-nowrap shrink-0"
               >
                 <span>Show Featured ({INITIAL_VISIBLE_COUNT})</span>
               </button>

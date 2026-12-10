@@ -57,7 +57,7 @@ export function HeroSection({
   return (
     <section
       id="top"
-      className="border-b border-[#E4E4E7] bg-white dark:border-[#27272A] dark:bg-[#09090B]"
+      className="border-b border-[#D6D6D2] bg-white dark:border-[#27272A] dark:bg-[#09090B]"
     >
       <div className="mx-auto max-w-[1440px] px-6 pt-10 pb-12 lg:px-12 lg:pt-14 lg:pb-16">
         <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
@@ -115,7 +115,7 @@ export function HeroSection({
             </div>
 
             {safeProjects.length > 1 && (
-              <div className="flex items-center justify-between border-t border-[#E4E4E7] pt-5 dark:border-[#27272A]">
+              <div className="flex items-center justify-between border-t border-[#D6D6D2] pt-5 dark:border-[#27272A]">
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-xs text-[#0A0A0A] tabular-nums dark:text-[#F4F4F5]">
                     {String(boundedIndex + 1).padStart(2, '0')} /{' '}
@@ -131,7 +131,7 @@ export function HeroSection({
                         className={`h-1.5 rounded-full transition-all duration-200 ${
                           idx === boundedIndex
                             ? 'w-7 bg-[#D9232E]'
-                            : 'w-2 bg-[#D4D4D8] hover:bg-[#71717A] dark:bg-[#3F3F46] dark:hover:bg-[#A1A1AA]'
+                            : 'w-2 bg-[#C8C8C4] hover:bg-[#71717A] dark:bg-[#3F3F46] dark:hover:bg-[#A1A1AA]'
                         }`}
                       />
                     ))}
@@ -143,7 +143,7 @@ export function HeroSection({
                     type="button"
                     onClick={stepPrev}
                     aria-label="Previous featured project"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#E4E4E7] text-[#0A0A0A] transition-colors duration-150 hover:border-[#0A0A0A] hover:bg-[#F6F6F4] dark:border-[#27272A] dark:text-[#F4F4F5] dark:hover:border-white dark:hover:bg-[#18181B]"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#D6D6D2] bg-[#EFEFED]/60 text-[#0A0A0A] transition-colors duration-150 hover:border-[#0A0A0A] hover:bg-[#EFEFED] dark:border-[#27272A] dark:bg-transparent dark:text-[#F4F4F5] dark:hover:border-white dark:hover:bg-[#18181B]"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </button>
@@ -151,7 +151,7 @@ export function HeroSection({
                     type="button"
                     onClick={stepNext}
                     aria-label="Next featured project"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#E4E4E7] text-[#0A0A0A] transition-colors duration-150 hover:border-[#0A0A0A] hover:bg-[#F6F6F4] dark:border-[#27272A] dark:text-[#F4F4F5] dark:hover:border-white dark:hover:bg-[#18181B]"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#D6D6D2] bg-[#EFEFED]/60 text-[#0A0A0A] transition-colors duration-150 hover:border-[#0A0A0A] hover:bg-[#EFEFED] dark:border-[#27272A] dark:bg-transparent dark:text-[#F4F4F5] dark:hover:border-white dark:hover:bg-[#18181B]"
                   >
                     <ArrowRight className="h-4 w-4" />
                   </button>
@@ -222,7 +222,7 @@ export function HeroSection({
         </div>
 
         {/* Full-Width 4-Column Practice Highlights Strip */}
-        <div className="mt-12 grid grid-cols-2 gap-6 border-t border-[#E4E4E7] pt-8 dark:border-[#27272A] md:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 gap-6 border-t border-[#D6D6D2] pt-8 dark:border-[#27272A] md:grid-cols-4">
           {studio.metrics.map((metric) => (
             <div key={metric.id} className="space-y-1">
               <EditableText
@@ -247,7 +247,7 @@ export function HeroSection({
       </div>
 
       {/* Editorial Marquee Divider */}
-      <div className="overflow-hidden border-t border-[#E4E4E7] bg-[#F6F6F4] py-3 dark:border-[#27272A] dark:bg-[#121215]">
+      <div className="overflow-hidden border-t border-[#D6D6D2] bg-[#EFEFED] py-3 dark:border-[#27272A] dark:bg-[#121215]">
         <div className="raund-marquee-track text-xs font-medium tracking-wide text-[#52525B] dark:text-[#A1A1AA]">
           <span className="px-6">{studio.marqueeItems}</span>
           <span aria-hidden="true" className="px-6">

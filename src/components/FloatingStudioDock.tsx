@@ -159,7 +159,7 @@ export function FloatingStudioDock({
   };
 
   return (
-    <div className="fixed right-5 bottom-5 z-40 flex items-center gap-2.5 sm:right-7 sm:bottom-7">
+    <div className="fixed right-4 bottom-4 z-40 flex items-center gap-2 sm:right-6 sm:bottom-6">
       <audio
         ref={audioElRef}
         src={activeTrackUrl}
@@ -189,7 +189,7 @@ export function FloatingStudioDock({
               ? `Active track: ${activeTrackName}. Click to replace audio.`
               : 'Upload custom background audio (.mp3 / .wav)'
           }
-          className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white/95 px-3.5 text-xs font-medium text-[#0A0A0A] shadow-lg backdrop-blur-md transition-colors hover:border-[#D9232E] hover:text-[#D9232E] dark:border-[#27272A] dark:bg-[#1C1C1F]/95 dark:text-[#F4F4F5] whitespace-nowrap shrink-0"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white/95 px-3 text-xs font-medium text-[#0A0A0A] shadow-lg backdrop-blur-md transition-colors hover:border-[#D9232E] hover:text-[#D9232E] dark:border-[#27272A] dark:bg-[#1C1C1F]/95 dark:text-[#F4F4F5] whitespace-nowrap shrink-0"
         >
           {activeTrackName ? (
             <Music className="h-3.5 w-3.5 text-[#D9232E]" />
@@ -209,7 +209,7 @@ export function FloatingStudioDock({
         aria-label={musicPlaying ? 'Pause ambient studio music' : 'Play ambient studio music'}
         aria-pressed={musicPlaying}
         title={musicPlaying ? 'Pause Studio Audio' : 'Play Studio Audio'}
-        className={`group inline-flex h-12 w-12 items-center justify-center rounded-full border shadow-lg backdrop-blur-md transition-all duration-200 hover:scale-105 ${
+        className={`group inline-flex h-10 w-10 items-center justify-center rounded-full border shadow-lg backdrop-blur-md transition-all duration-200 hover:scale-105 ${
           musicPlaying
             ? 'border-[#D9232E]/40 bg-[#18181B] text-white dark:bg-[#27272A]'
             : 'border-black/10 bg-[#1C1C1E]/95 text-white hover:bg-[#0A0A0A] dark:border-white/10 dark:bg-[#202024]/95 dark:hover:bg-[#2C2C32]'
@@ -217,33 +217,33 @@ export function FloatingStudioDock({
       >
         <span
           aria-hidden="true"
-          className={`flex h-4 items-center gap-[3px] ${
+          className={`flex h-3.5 items-center gap-[2.5px] ${
             musicPlaying ? 'raund-eq-playing' : ''
           }`}
         >
           <span
-            className={`raund-eq-bar block w-[2px] rounded-full transition-all duration-200 ${
-              musicPlaying ? 'h-3.5 bg-[#D9232E]' : 'h-1.5 bg-white/90'
+            className={`raund-eq-bar block w-[1.75px] rounded-full transition-all duration-200 ${
+              musicPlaying ? 'h-3 bg-[#D9232E]' : 'h-1.5 bg-white/90'
             }`}
           />
           <span
-            className={`raund-eq-bar block w-[2px] rounded-full transition-all duration-200 ${
-              musicPlaying ? 'h-4 bg-white' : 'h-1.5 bg-white/90'
-            }`}
-          />
-          <span
-            className={`raund-eq-bar block w-[2px] rounded-full transition-all duration-200 ${
+            className={`raund-eq-bar block w-[1.75px] rounded-full transition-all duration-200 ${
               musicPlaying ? 'h-3.5 bg-white' : 'h-1.5 bg-white/90'
             }`}
           />
           <span
-            className={`raund-eq-bar block w-[2px] rounded-full transition-all duration-200 ${
-              musicPlaying ? 'h-4 bg-white' : 'h-1.5 bg-white/90'
+            className={`raund-eq-bar block w-[1.75px] rounded-full transition-all duration-200 ${
+              musicPlaying ? 'h-3 bg-white' : 'h-1.5 bg-white/90'
             }`}
           />
           <span
-            className={`raund-eq-bar block w-[2px] rounded-full transition-all duration-200 ${
-              musicPlaying ? 'h-3 bg-[#D9232E]' : 'h-1.5 bg-white/90'
+            className={`raund-eq-bar block w-[1.75px] rounded-full transition-all duration-200 ${
+              musicPlaying ? 'h-3.5 bg-white' : 'h-1.5 bg-white/90'
+            }`}
+          />
+          <span
+            className={`raund-eq-bar block w-[1.75px] rounded-full transition-all duration-200 ${
+              musicPlaying ? 'h-2.5 bg-[#D9232E]' : 'h-1.5 bg-white/90'
             }`}
           />
         </span>
@@ -257,12 +257,12 @@ export function FloatingStudioDock({
           theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
         }
         title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-        className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-black/10 bg-[#1C1C1E]/95 text-white shadow-lg backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-[#0A0A0A] dark:border-white/10 dark:bg-[#202024]/95 dark:hover:bg-[#2C2C32]"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-[#1C1C1E]/95 text-white shadow-lg backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-[#0A0A0A] dark:border-white/10 dark:bg-[#202024]/95 dark:hover:bg-[#2C2C32]"
       >
         {theme === 'dark' ? (
-          <Sun className="h-[18px] w-[18px] text-white" />
+          <Sun className="h-4 w-4 text-white" />
         ) : (
-          <Moon className="h-[18px] w-[18px] fill-white text-white" />
+          <Moon className="h-4 w-4 fill-white text-white" />
         )}
       </button>
     </div>
