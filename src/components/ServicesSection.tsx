@@ -38,89 +38,94 @@ export function ServicesSection({
   return (
     <section
       id="services"
-      className="border-b border-[#D6D6D2] bg-white py-16 dark:border-[#27272A] dark:bg-[#09090B] lg:py-24"
+      className="border-b border-[#D2D2CC] dark:border-[#27272A]"
     >
-      <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-        {/* Services Intro */}
-        <div className="grid grid-cols-1 gap-8 border-b border-[#D6D6D2] pb-12 dark:border-[#27272A] lg:grid-cols-12">
-          <div className="space-y-3 lg:col-span-7">
-            <div className="flex items-center gap-2 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
-              <span>Services & Capabilities</span>
-              <span aria-hidden="true">·</span>
-              <span>Logo, Packaging & Brand Identity</span>
-            </div>
-            <EditableText
-              as="h2"
-              value={studio.servicesHeadline}
-              onChange={(next) => onUpdateStudio({servicesHeadline: next})}
-              editMode={editMode}
-              multiline
-              className="font-display text-3xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#F4F4F5] lg:text-5xl"
-            />
-          </div>
-          <div className="flex items-end lg:col-span-5">
-            <EditableText
-              as="p"
-              value={studio.servicesLead}
-              onChange={(next) => onUpdateStudio({servicesLead: next})}
-              editMode={editMode}
-              multiline
-              className="text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA]"
-            />
-          </div>
-        </div>
-
-        {/* 3 Core Services with Real RAUND Visuals */}
-        <div className="mt-12 grid grid-cols-1 gap-10 border-b border-[#D6D6D2] pb-16 dark:border-[#27272A] md:grid-cols-3">
-          {studio.services.map((service) => (
-            <div key={service.id} className="flex flex-col gap-5">
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-[#D6D6D2] bg-[#EFEFED] dark:border-[#27272A] dark:bg-[#141417]">
-                <EditableMedia
-                  src={service.imageUrl}
-                  alt={service.title}
-                  title={service.title}
-                  subtitle="Service"
-                  editMode={editMode}
-                  onImageChange={(newSrc) =>
-                    onUpdateService(service.id, {imageUrl: newSrc})
-                  }
-                  className="h-full w-full"
-                  compactControls
-                />
+      {/* Band 1: Services & Capabilities — Cool Architectural Stone in Light Mode */}
+      <div className="border-b border-[#D2D2CC] bg-[#ECECE8] py-16 dark:border-[#27272A] dark:bg-[#09090B] lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+          {/* Services Intro */}
+          <div className="grid grid-cols-1 gap-8 border-b border-[#D2D2CC] pb-12 dark:border-[#27272A] lg:grid-cols-12">
+            <div className="space-y-3 lg:col-span-7">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                <span>Services & Capabilities</span>
+                <span aria-hidden="true">·</span>
+                <span>Logo, Packaging & Brand Identity</span>
               </div>
+              <EditableText
+                as="h2"
+                value={studio.servicesHeadline}
+                onChange={(next) => onUpdateStudio({servicesHeadline: next})}
+                editMode={editMode}
+                multiline
+                className="font-display text-3xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#F4F4F5] lg:text-5xl"
+              />
+            </div>
+            <div className="flex items-end lg:col-span-5">
+              <EditableText
+                as="p"
+                value={studio.servicesLead}
+                onChange={(next) => onUpdateStudio({servicesLead: next})}
+                editMode={editMode}
+                multiline
+                className="text-base leading-relaxed text-[#3F3F46] dark:text-[#A1A1AA]"
+              />
+            </div>
+          </div>
 
-              <div className="space-y-2">
-                <div className="flex items-baseline gap-2">
-                  <span className="font-mono text-sm font-medium text-[#D9232E] tabular-nums">
-                    {service.number}
-                  </span>
-                  <EditableText
-                    as="h3"
-                    value={service.title}
-                    onChange={(next) =>
-                      onUpdateService(service.id, {title: next})
-                    }
+          {/* 3 Core Services with Real RAUND Visuals */}
+          <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3">
+            {studio.services.map((service) => (
+              <div key={service.id} className="flex flex-col gap-5">
+                <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-[#D2D2CC] bg-white shadow-[0_6px_20px_-8px_rgba(10,10,10,0.08)] dark:border-[#27272A] dark:bg-[#141417] dark:shadow-none">
+                  <EditableMedia
+                    src={service.imageUrl}
+                    alt={service.title}
+                    title={service.title}
+                    subtitle="Service"
                     editMode={editMode}
-                    className="font-display text-2xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#F4F4F5]"
+                    onImageChange={(newSrc) =>
+                      onUpdateService(service.id, {imageUrl: newSrc})
+                    }
+                    className="h-full w-full"
+                    compactControls
                   />
                 </div>
-                <EditableText
-                  as="p"
-                  value={service.description}
-                  onChange={(next) =>
-                    onUpdateService(service.id, {description: next})
-                  }
-                  editMode={editMode}
-                  multiline
-                  className="text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]"
-                />
-              </div>
-            </div>
-          ))}
-        </div>
 
-        {/* Transparent Starting Packages / Pricing */}
-        <div className="border-b border-[#D6D6D2] py-16 dark:border-[#27272A]">
+                <div className="space-y-2">
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-mono text-sm font-medium text-[#D9232E] tabular-nums">
+                      {service.number}
+                    </span>
+                    <EditableText
+                      as="h3"
+                      value={service.title}
+                      onChange={(next) =>
+                        onUpdateService(service.id, {title: next})
+                      }
+                      editMode={editMode}
+                      className="font-display text-2xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#F4F4F5]"
+                    />
+                  </div>
+                  <EditableText
+                    as="p"
+                    value={service.description}
+                    onChange={(next) =>
+                      onUpdateService(service.id, {description: next})
+                    }
+                    editMode={editMode}
+                    multiline
+                    className="text-sm leading-relaxed text-[#3F3F46] dark:text-[#A1A1AA]"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Band 2: Transparent Starting Packages / Pricing — Crisp Gallery White */}
+      <div className="bg-white py-16 dark:border-b dark:border-[#27272A] dark:bg-[#09090B] lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <div className="flex flex-col justify-between gap-6 pb-10 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-2">
               <div className="flex items-center gap-2 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
@@ -136,7 +141,7 @@ export function ServicesSection({
             <div
               role="tablist"
               aria-label="Currency display"
-              className="inline-flex items-center gap-1 self-start rounded-lg border border-[#D6D6D2] bg-[#E6E6E3] p-1 dark:border-[#27272A] dark:bg-[#141417] sm:self-auto"
+              className="inline-flex items-center gap-1 self-start rounded-lg border border-[#D2D2CC] bg-[#E8E8E4] p-1 dark:border-[#27272A] dark:bg-[#141417] sm:self-auto"
             >
               {(
                 [
@@ -171,8 +176,8 @@ export function ServicesSection({
                   key={tier.id}
                   className={`flex flex-col justify-between rounded-2xl border p-8 ${
                     isHighlighted
-                      ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white shadow-sm dark:border-[#D9232E]/60 dark:bg-[#18181B]'
-                      : 'border-[#D6D6D2] bg-[#EFEFED] text-[#0A0A0A] shadow-[0_1px_2px_rgba(10,10,10,0.04)] dark:border-[#27272A] dark:bg-[#121215] dark:text-[#F4F4F5] dark:shadow-none'
+                      ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white shadow-[0_14px_34px_-12px_rgba(10,10,10,0.28)] dark:border-[#D9232E]/60 dark:bg-[#18181B] dark:shadow-none'
+                      : 'border-[#CBCBC5] bg-white text-[#0A0A0A] shadow-[0_10px_30px_-12px_rgba(10,10,10,0.10),0_1px_3px_rgba(10,10,10,0.04)] dark:border-[#27272A] dark:bg-[#121215] dark:text-[#F4F4F5] dark:shadow-none'
                   }`}
                 >
                   <div className="space-y-5">
@@ -197,7 +202,13 @@ export function ServicesSection({
                       />
                     </div>
 
-                    <div className="flex flex-wrap items-baseline gap-2 border-y border-current/15 py-5">
+                    <div
+                      className={`flex flex-wrap items-baseline gap-2 border-y py-5 ${
+                        isHighlighted
+                          ? 'border-white/15'
+                          : 'border-[#DFDFDA] dark:border-current/15'
+                      }`}
+                    >
                       {(currencyMode === 'both' || currencyMode === 'usd') && (
                         <EditableText
                           as="span"
@@ -315,11 +326,13 @@ export function ServicesSection({
             />
           </div>
         </div>
+      </div>
 
-        {/* 4-Step Design Process */}
-        <div className="border-b border-[#D6D6D2] py-16 dark:border-[#27272A]">
+      {/* Band 3: 4-Step Design Process — Dramatic Studio Obsidian Editorial Interlude */}
+      <div className="bg-[#111113] py-16 text-[#F4F4F5] dark:border-b dark:border-[#27272A] dark:bg-[#09090B] lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <div className="mb-10 max-w-2xl space-y-2">
-            <div className="flex items-center gap-2 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#A1A1AA]">
               <span>How We Work</span>
               <span aria-hidden="true">·</span>
               <span>Strategy to Delivery</span>
@@ -329,7 +342,7 @@ export function ServicesSection({
               value={studio.processHeadline}
               onChange={(next) => onUpdateStudio({processHeadline: next})}
               editMode={editMode}
-              className="font-display text-3xl font-semibold tracking-tight text-[#0A0A0A] dark:text-[#F4F4F5]"
+              className="font-display text-3xl font-semibold tracking-tight text-[#F4F4F5]"
             />
           </div>
 
@@ -337,7 +350,7 @@ export function ServicesSection({
             {studio.processSteps.map((step) => (
               <div
                 key={step.id}
-                className="flex flex-col gap-3 border-t border-[#D6D6D2] pt-6 dark:border-[#27272A]"
+                className="flex flex-col gap-3 border-t border-[#27272A] pt-6"
               >
                 <span className="font-mono text-2xl font-medium text-[#D9232E] tabular-nums">
                   {step.number}
@@ -350,7 +363,7 @@ export function ServicesSection({
                       onUpdateProcessStep(step.id, {title: next})
                     }
                     editMode={editMode}
-                    className="font-display text-xl font-semibold text-[#0A0A0A] dark:text-[#F4F4F5]"
+                    className="font-display text-xl font-semibold text-[#F4F4F5]"
                   />
                   <EditableText
                     as="p"
@@ -359,7 +372,7 @@ export function ServicesSection({
                       onUpdateProcessStep(step.id, {subtitle: next})
                     }
                     editMode={editMode}
-                    className="text-xs font-medium text-[#71717A] dark:text-[#A1A1AA]"
+                    className="text-xs font-medium text-[#A1A1AA]"
                   />
                 </div>
                 <EditableText
@@ -370,15 +383,17 @@ export function ServicesSection({
                   }
                   editMode={editMode}
                   multiline
-                  className="text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]"
+                  className="text-sm leading-relaxed text-[#A1A1AA]"
                 />
               </div>
             ))}
           </div>
         </div>
+      </div>
 
-        {/* Real Client Testimonials */}
-        <div className="pt-16">
+      {/* Band 4: Real Client Testimonials — Sculpted Cool Stone Canvas + Crisp White Cards */}
+      <div className="bg-[#E8E8E4] py-16 dark:bg-[#09090B] lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           <div className="mb-10 space-y-2">
             <div className="flex items-center gap-2 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
               <span>Client Perspectives</span>
@@ -398,59 +413,59 @@ export function ServicesSection({
               return (
                 <blockquote
                   key={item.id}
-                  className={`flex flex-col justify-between gap-6 rounded-2xl border border-[#D6D6D2] bg-[#EFEFED] p-7 shadow-[0_1px_2px_rgba(10,10,10,0.04)] dark:border-[#27272A] dark:bg-[#121215] dark:shadow-none ${
+                  className={`flex flex-col justify-between gap-6 rounded-2xl border border-[#D0D0CA] bg-white p-7 shadow-[0_6px_22px_-8px_rgba(10,10,10,0.08)] dark:border-[#27272A] dark:bg-[#121215] dark:shadow-none ${
                     isOddLast ? 'md:col-span-2' : ''
                   }`}
                 >
-                <EditableText
-                  as="p"
-                  value={`“${item.quote}”`}
-                  onChange={(next) =>
-                    onUpdateTestimonial(item.id, {
-                      quote: next.replace(/^[“"]|[”"]$/g, ''),
-                    })
-                  }
-                  editMode={editMode}
-                  multiline
-                  className="text-base leading-relaxed text-[#0A0A0A] dark:text-[#F4F4F5]"
-                />
+                  <EditableText
+                    as="p"
+                    value={`“${item.quote}”`}
+                    onChange={(next) =>
+                      onUpdateTestimonial(item.id, {
+                        quote: next.replace(/^[“"]|[”"]$/g, ''),
+                      })
+                    }
+                    editMode={editMode}
+                    multiline
+                    className="text-base leading-relaxed text-[#0A0A0A] dark:text-[#F4F4F5]"
+                  />
 
-                <footer className="flex items-center gap-4 border-t border-[#D6D6D2] pt-5 dark:border-[#27272A]">
-                  <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[#D6D6D2] bg-white p-1.5 dark:border-[#3F3F46]">
-                    <EditableMedia
-                      src={item.logoUrl}
-                      alt={item.company}
-                      title={item.company}
-                      editMode={editMode}
-                      onImageChange={(newSrc) =>
-                        onUpdateTestimonial(item.id, {logoUrl: newSrc})
-                      }
-                      className="h-full w-full bg-white"
-                      imgClassName="object-contain"
-                      compactControls
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <EditableText
-                      as="div"
-                      value={item.author}
-                      onChange={(next) =>
-                        onUpdateTestimonial(item.id, {author: next})
-                      }
-                      editMode={editMode}
-                      className="font-display text-sm font-semibold text-[#0A0A0A] dark:text-[#F4F4F5]"
-                    />
-                    <EditableText
-                      as="div"
-                      value={item.company}
-                      onChange={(next) =>
-                        onUpdateTestimonial(item.id, {company: next})
-                      }
-                      editMode={editMode}
-                      className="text-xs text-[#71717A] dark:text-[#A1A1AA]"
-                    />
-                  </div>
-                </footer>
+                  <footer className="flex items-center gap-4 border-t border-[#E4E4E0] pt-5 dark:border-[#27272A]">
+                    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[#D6D6D2] bg-white p-1.5 dark:border-[#3F3F46]">
+                      <EditableMedia
+                        src={item.logoUrl}
+                        alt={item.company}
+                        title={item.company}
+                        editMode={editMode}
+                        onImageChange={(newSrc) =>
+                          onUpdateTestimonial(item.id, {logoUrl: newSrc})
+                        }
+                        className="h-full w-full bg-white"
+                        imgClassName="object-contain"
+                        compactControls
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <EditableText
+                        as="div"
+                        value={item.author}
+                        onChange={(next) =>
+                          onUpdateTestimonial(item.id, {author: next})
+                        }
+                        editMode={editMode}
+                        className="font-display text-sm font-semibold text-[#0A0A0A] dark:text-[#F4F4F5]"
+                      />
+                      <EditableText
+                        as="div"
+                        value={item.company}
+                        onChange={(next) =>
+                          onUpdateTestimonial(item.id, {company: next})
+                        }
+                        editMode={editMode}
+                        className="text-xs text-[#71717A] dark:text-[#A1A1AA]"
+                      />
+                    </div>
+                  </footer>
                 </blockquote>
               );
             })}

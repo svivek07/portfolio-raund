@@ -247,8 +247,8 @@ export function HeroSection({
       </div>
 
       {/* Editorial Marquee Divider */}
-      <div className="overflow-hidden border-t border-[#D6D6D2] bg-[#EFEFED] py-3 dark:border-[#27272A] dark:bg-[#121215]">
-        <div className="raund-marquee-track text-xs font-medium tracking-wide text-[#52525B] dark:text-[#A1A1AA]">
+      <div className="overflow-hidden border-t border-[#0A0A0A] bg-[#0A0A0A] py-3.5 dark:border-[#27272A] dark:bg-[#121215]">
+        <div className="raund-marquee-track text-xs font-medium tracking-wide text-white/85 dark:text-[#A1A1AA]">
           <span className="px-6">{studio.marqueeItems}</span>
           <span aria-hidden="true" className="px-6">
             {studio.marqueeItems}

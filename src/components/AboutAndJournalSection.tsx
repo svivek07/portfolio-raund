@@ -22,13 +22,13 @@ export function AboutAndJournalSection({
   return (
     <section
       id="about"
-      className="border-b border-[#D6D6D2] bg-[#EFEFED] py-16 dark:border-[#27272A] dark:bg-[#121215] lg:py-24"
+      className="border-b border-[#D2D2CC] bg-white py-16 dark:border-[#27272A] dark:bg-[#121215] lg:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
         {/* Interactive Reverse-'R' Mark + Brand Philosophy Split */}
-        <div className="grid grid-cols-1 items-stretch gap-10 border-b border-[#D6D6D2] pb-16 dark:border-[#27272A] lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-stretch gap-10 border-b border-[#D2D2CC] pb-16 dark:border-[#27272A] lg:grid-cols-12">
           {/* Left Interactive Mark Showcase */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#D6D6D2] bg-white p-8 shadow-[0_1px_2px_rgba(10,10,10,0.04)] dark:border-[#27272A] dark:bg-[#18181B] dark:shadow-none lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-2xl border border-[#D2D2CC] bg-[#EFEFEC] p-8 shadow-[0_6px_20px_-8px_rgba(10,10,10,0.06)] dark:border-[#27272A] dark:bg-[#18181B] dark:shadow-none lg:col-span-5">
             <div className="flex items-center justify-between text-xs text-[#71717A] dark:text-[#A1A1AA]">
               <span>The RAUND Mark</span>
               <span className="font-mono">

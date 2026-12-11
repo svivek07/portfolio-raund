@@ -593,7 +593,7 @@ export function ContactFooter({
     <>
       <section
         id="contact"
-        className="bg-white py-16 dark:bg-[#09090B] lg:py-24"
+        className="bg-[#ECECE8] py-16 dark:bg-[#09090B] lg:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
           {/* Contact Header + 2-Tab Mode Switcher */}
@@ -628,7 +628,7 @@ export function ContactFooter({
             <div
               role="tablist"
               aria-label="Contact options"
-              className="inline-flex w-full shrink-0 items-center rounded-xl border border-[#D6D6D2] bg-[#E6E6E3] p-1 dark:border-[#27272A] dark:bg-[#121215] sm:w-auto"
+              className="inline-flex w-full shrink-0 items-center rounded-xl border border-[#CBCBC5] bg-[#DFDFDA] p-1 dark:border-[#27272A] dark:bg-[#121215] sm:w-auto"
             >
               <button
                 type="button"
@@ -661,15 +661,15 @@ export function ContactFooter({
             </div>
           </div>
 
-          <div className="border-b border-[#D6D6D2] pb-16 dark:border-[#27272A]">
+          <div className="border-b border-[#D0D0CA] pb-16 dark:border-[#27272A]">
             {contactMode === 'call' ? (
               <div>
                 {/* Full-width 3-column Cal.com Discovery Call Scheduler + 360° Celebration */}
                 <div
                   ref={calCardRef}
-                  className="overflow-hidden rounded-2xl border border-[#D6D6D2] bg-white shadow-[0_1px_2px_rgba(10,10,10,0.04)] dark:border-[#27272A] dark:bg-[#101013] dark:shadow-none"
+                  className="overflow-hidden rounded-2xl border border-[#D0D0CA] bg-white shadow-[0_8px_28px_-10px_rgba(10,10,10,0.09)] dark:border-[#27272A] dark:bg-[#101013] dark:shadow-none"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D6D6D2] bg-[#EFEFED] px-5 py-3.5 dark:border-[#27272A] dark:bg-[#141417]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DFDFDA] bg-[#F7F7F5] px-5 py-3.5 dark:border-[#27272A] dark:bg-[#141417]">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#52525B] dark:text-[#A1A1AA]">
                       <span className="inline-flex items-center gap-1.5 font-medium text-[#0A0A0A] dark:text-[#F4F4F5]">
                         <span className="h-2 w-2 rounded-full bg-[#D9232E]" />
@@ -712,7 +712,7 @@ export function ContactFooter({
                         animate={{opacity: 1, y: 0, scale: 1}}
                         exit={{opacity: 0, y: -12}}
                         transition={{duration: 0.45, ease: [0.22, 1, 0.36, 1]}}
-                        className="relative flex flex-col items-center justify-center gap-6 overflow-hidden bg-[#EFEFED] px-6 py-12 text-center dark:bg-[#121215] sm:px-10 sm:py-16"
+                        className="relative flex flex-col items-center justify-center gap-6 overflow-hidden bg-white px-6 py-12 text-center dark:bg-[#121215] sm:px-10 sm:py-16"
                       >
                         {/* Ambient radial vermilion glow behind emblem */}
                         <motion.div
@@ -1063,7 +1063,7 @@ export function ContactFooter({
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-8">
                 {/* 1st on mobile, Top-Left on desktop */}
                 <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
-                  <div className="space-y-3 rounded-2xl border border-[#D6D6D2] bg-[#EFEFED] p-6 shadow-[0_1px_2px_rgba(10,10,10,0.04)] dark:border-[#27272A] dark:bg-[#121215] dark:shadow-none">
+                  <div className="space-y-3 rounded-2xl border border-[#D0D0CA] bg-white p-6 shadow-[0_6px_22px_-8px_rgba(10,10,10,0.08)] dark:border-[#27272A] dark:bg-[#121215] dark:shadow-none">
                     <div className="text-xs font-medium text-[#D9232E]">
                       Prefer to talk it through?
                     </div>
@@ -1075,7 +1075,7 @@ export function ContactFooter({
                     <button
                       type="button"
                       onClick={() => setContactMode('call')}
-                      className="inline-flex items-center gap-2 rounded-md border border-[#C8C8C4] bg-white px-4 py-2 text-xs font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:hover:border-white"
+                      className="inline-flex items-center gap-2 rounded-md border border-[#C8C8C4] bg-[#F5F5F2] px-4 py-2 text-xs font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] hover:bg-white dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:hover:border-white dark:hover:bg-[#18181B]"
                     >
                       <Calendar className="h-3.5 w-3.5" />
                       <span>Switch to Live Calendar</span>
@@ -1086,7 +1086,7 @@ export function ContactFooter({
                 {/* 2nd on mobile, Full Right column on desktop */}
                 <div
                   ref={formCardRef}
-                  className="relative overflow-hidden rounded-2xl border border-[#D6D6D2] bg-[#EFEFED] p-6 shadow-[0_1px_2px_rgba(10,10,10,0.04)] dark:border-[#27272A] dark:bg-[#121215] dark:shadow-none lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:p-10"
+                  className="relative overflow-hidden rounded-2xl border border-[#D0D0CA] bg-white p-6 shadow-[0_8px_28px_-10px_rgba(10,10,10,0.09)] dark:border-[#27272A] dark:bg-[#121215] dark:shadow-none lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:p-10"
                 >
               <AnimatePresence mode="wait">
                 {submitted ? (
@@ -1399,7 +1399,7 @@ export function ContactFooter({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your full name"
-                        className="h-11 w-full rounded-lg border border-[#C8C8C4] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                        className="h-11 w-full rounded-lg border border-[#D0D0CA] bg-[#F7F7F5] focus:bg-white dark:focus:bg-[#1E1E22] px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
                       />
                     </label>
 
@@ -1413,7 +1413,7 @@ export function ContactFooter({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@company.com"
-                        className="h-11 w-full rounded-lg border border-[#C8C8C4] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                        className="h-11 w-full rounded-lg border border-[#D0D0CA] bg-[#F7F7F5] focus:bg-white dark:focus:bg-[#1E1E22] px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
                       />
                     </label>
                   </div>
@@ -1428,7 +1428,7 @@ export function ContactFooter({
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="Brand or organization"
-                        className="h-11 w-full rounded-lg border border-[#C8C8C4] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                        className="h-11 w-full rounded-lg border border-[#D0D0CA] bg-[#F7F7F5] focus:bg-white dark:focus:bg-[#1E1E22] px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
                       />
                     </label>
 
@@ -1441,7 +1441,7 @@ export function ContactFooter({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 ..."
-                        className="h-11 w-full rounded-lg border border-[#C8C8C4] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                        className="h-11 w-full rounded-lg border border-[#D0D0CA] bg-[#F7F7F5] focus:bg-white dark:focus:bg-[#1E1E22] px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
                       />
                     </label>
                   </div>
@@ -1454,7 +1454,7 @@ export function ContactFooter({
                       <select
                         value={service}
                         onChange={(e) => setService(e.target.value)}
-                        className="h-11 w-full rounded-lg border border-[#C8C8C4] bg-white px-3.5 text-sm text-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                        className="h-11 w-full rounded-lg border border-[#D0D0CA] bg-[#F7F7F5] focus:bg-white dark:focus:bg-[#1E1E22] px-3.5 text-sm text-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
                       >
                         {SERVICE_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>
@@ -1473,7 +1473,7 @@ export function ContactFooter({
                         value={socialLink}
                         onChange={(e) => setSocialLink(e.target.value)}
                         placeholder="https://..."
-                        className="h-11 w-full rounded-lg border border-[#C8C8C4] bg-white px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                        className="h-11 w-full rounded-lg border border-[#D0D0CA] bg-[#F7F7F5] focus:bg-white dark:focus:bg-[#1E1E22] px-3.5 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
                       />
                     </label>
                   </div>
@@ -1488,7 +1488,7 @@ export function ContactFooter({
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Share your brand vision, target audience, timeline, and any visual references..."
-                      className="w-full resize-y rounded-lg border border-[#C8C8C4] bg-white px-3.5 py-3 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
+                      className="w-full resize-y rounded-lg border border-[#D0D0CA] bg-[#F7F7F5] focus:bg-white dark:focus:bg-[#1E1E22] px-3.5 py-3 text-sm text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0A0A0A] focus:outline-none dark:border-[#3F3F46] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:focus:border-white"
                     />
                   </label>
 
@@ -1548,7 +1548,7 @@ export function ContactFooter({
                 </h3>
               </div>
 
-              <div className="divide-y divide-[#D6D6D2] border-y border-[#D6D6D2] dark:divide-[#27272A] dark:border-[#27272A] lg:col-span-8">
+              <div className="divide-y divide-[#D0D0CA] border-y border-[#D0D0CA] dark:divide-[#27272A] dark:border-[#27272A] lg:col-span-8">
                 {studio.faqs.map((faq) => {
                   const isOpen = openFaqId === faq.id || editMode;
                   return (
