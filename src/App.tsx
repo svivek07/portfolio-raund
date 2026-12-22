@@ -31,17 +31,29 @@ import {FloatingStudioDock} from './components/FloatingStudioDock';
 
 const THEME_STORAGE_KEY = 'raund_studio_theme_v1';
 
+function isPreviewEditHost(): boolean {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('studio') === 'edit') return true;
+  const host = window.location.hostname.toLowerCase();
+  if (host === 'raund.in' || host === 'www.raund.in') return false;
+  return (
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host.includes('ais-dev-') ||
+    host.includes('ais-pre-') ||
+    host.endsWith('.run.app')
+  );
+}
+
 export default function App() {
   const [portfolio, setPortfolio] = useState<PortfolioData>(
     DEFAULT_PORTFOLIO_DATA
   );
   const [hydrated, setHydrated] = useState(false);
-  const [studioToolsUnlocked, setStudioToolsUnlocked] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    const params = new URLSearchParams(window.location.search);
-    return params.get('studio') === 'edit';
-  });
-  const [editMode, setEditMode] = useState(false);
+  const [studioToolsUnlocked, setStudioToolsUnlocked] =
+    useState(isPreviewEditHost);
+  const [editMode, setEditMode] = useState(isPreviewEditHost);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window === 'undefined') return 'light';
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);

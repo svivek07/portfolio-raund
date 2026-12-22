@@ -13,7 +13,8 @@ export type Sector =
   | 'Arts & Dance'
   | 'Technology & Finance'
   | 'Consumer Goods'
-  | 'Publishing & Literature';
+  | 'Publishing & Literature'
+  | 'Furniture & Interiors';
 
 export type ArchiveColorId =
   | 'obsidian'
@@ -191,6 +192,7 @@ export const SECTORS: Sector[] = [
   'Technology & Finance',
   'Consumer Goods',
   'Publishing & Literature',
+  'Furniture & Interiors',
 ];
 
 export const ARCHIVE_COLORS: {
