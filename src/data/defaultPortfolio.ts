@@ -1,7 +1,7 @@
 import {PortfolioData} from '../types/portfolio';
 
-// LOCKED MASTER PORTFOLIO SNAPSHOT (v5)
-// Exported directly from user-approved RAUND Studio state (raund-portfolio (5).json).
+// LOCKED MASTER PORTFOLIO SNAPSHOT (v6)
+// Exported directly from user-approved RAUND Studio state (raund-portfolio.json).
 // Do not alter order, alignments, metrics, copy, or images without explicit user direction.
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   "studio": {
@@ -875,6 +875,114 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       "cardAspect": "portrait"
     },
     {
+      "id": "grain-neest",
+      "title": "GRAIN NEEST",
+      "client": "Grain Neest Furniture Store",
+      "discipline": "Brand Identity",
+      "sector": "Furniture & Interiors",
+      "year": "2025",
+      "summary": "A timeless architectural brand identity for a premium furniture store—blending the organic rhythm of woodgrain with the warmth and sanctuary of home.",
+      "overview": "Grain Neest is a premium furniture brand that harmoniously blends natural craftsmanship with the essence of home. Rooted in authenticity and elegance, the brand represents more than just furniture—it captures the organic rhythm of woodgrain and the warmth of nesting spaces. The name itself carries symbolic weight: “Grain” reflects the organic alignment of wood fibers—symbolizing strength, direction, and authenticity—while “Neest” evokes the warmth and safety of a nest, representing home, comfort, and belonging. Together, Grain Neest becomes a poetic expression of organic structure and sanctuary.",
+      "deliverables": "Brand Identity · Four-Fold Emblem · Custom Mirrored Wordmark · Architectural Color & Material Palette · Clearspace Guidelines · Flagship Showroom Signage & Spatial Wayfinding · Merchandise",
+      "credits": "Brand Identity & Spatial Direction: V Vivek Vardhan Reddy (RAUND)",
+      "paletteSwatches": [
+        "#C69853",
+        "#9E6B43",
+        "#222426",
+        "#D5D2CC"
+      ],
+      "coverImage": "/src/assets/raund/grain_neest/08_gemini_vy0r0w.webp",
+      "colorFamily": "ochre",
+      "layoutSpan": "standard",
+      "featuredInHero": false,
+      "contentRevision": 1,
+      "blocks": [
+        {
+          "id": "gn-1",
+          "type": "text",
+          "heading": "The Brandmark — Organic Structure & Sanctuary",
+          "body": "The Grain Neest emblem is inspired by the closed concentric patterns found in wood grain, capturing the natural repetition and flow seen in high-quality timber. Four stylized G’s converge into a balanced, circular formation—mirroring the way wood grains curl and unify in nature to symbolize unity, strength, and design integrity."
+        },
+        {
+          "id": "gn-2",
+          "type": "diptych",
+          "diptychAspect": "3/4",
+          "imageUrl": "/src/assets/raund/locked_v6/grain-neest_gn-2_imageUrl.jpg",
+          "imageCaption": "Woodgrain emblem origin — four stylized G’s forming a closed, balanced circular pattern inspired by fine timber.",
+          "secondaryImageUrl": "/src/assets/raund/locked_v6/grain-neest_gn-2_secondaryImageUrl.jpg",
+          "secondaryCaption": "Woodgrain emblem origin — four stylized G’s forming a closed, balanced circular pattern inspired by fine timber."
+        },
+        {
+          "id": "gn-3",
+          "type": "text",
+          "heading": "Custom Typography & Mirrored Symmetry",
+          "body": "The custom typography in the Grain Neest logotype embraces modern boldness with subtle creativity. Its defining signature is the stylized mirrored “N,” breaking convention into a fluid, symmetrical form that reflects the natural duality of fine furniture: functional yet aesthetic, sturdy yet elegant."
+        },
+        {
+          "id": "blk-1797962586074-dlqx",
+          "type": "image",
+          "imageUrl": "/src/assets/raund/locked_v6/grain-neest_blk-1797962586074-dlqx_imageUrl.jpg",
+          "imageCaption": "Ambient lounge key visual — brushed brass emblem and stark white wordmark set against sculptural showroom lighting.",
+          "artworkPreset": "swiss-grid"
+        },
+        {
+          "id": "gn-5",
+          "type": "text",
+          "heading": "Architectural Material Palette & Clearspace Precision",
+          "body": "Rather than treating color as surface decoration, the palette is drawn directly from architectural furniture materials"
+        },
+        {
+          "id": "gn-6",
+          "type": "image",
+          "imageUrl": "/src/assets/raund/grain_neest/04_gemini_dwxgc4.webp",
+          "imageCaption": "Architectural brand color & material system — Brushed Brass, Warm Cedar Wood, Matte Charcoal Steel, and Soft Concrete."
+        },
+        {
+          "id": "gn-7",
+          "type": "image",
+          "imageUrl": "/src/assets/raund/grain_neest/11_clearspace.webp",
+          "imageCaption": "Logo clearspace specification — enforcing x = 27% proportional breathing room around the four-fold G emblem."
+        },
+        {
+          "id": "gn-8",
+          "type": "text",
+          "heading": "Flagship Showroom & Spatial Identity",
+          "body": "Across the flagship furniture store, the visual system translates directly into architecture: dimensional brushed brass signage mounted over slatted cedar reception millwork, bespoke timber door pulls inlaid with engraved brass medallions, frosted glazing marks, and matte steel wayfinding blade signs guiding visitors through Living, Dining, and Design Studio galleries."
+        },
+        {
+          "id": "gn-9",
+          "type": "image",
+          "imageUrl": "/src/assets/raund/grain_neest/06_gemini_vlpb17_1.webp",
+          "imageCaption": "Flagship showroom reception — vertical cedar slats anchoring dimensional brushed brass emblem and wordmark signage."
+        },
+        {
+          "id": "gn-10",
+          "type": "diptych",
+          "diptychAspect": "4/3",
+          "imageUrl": "/src/assets/raund/grain_neest/05_gemini_s5oqos_1.webp",
+          "imageCaption": "Bespoke entry hardware — sculptural cedar handle with circular brushed brass emblem medallion and frosted glass mark.",
+          "secondaryImageUrl": "/src/assets/raund/grain_neest/07_gemini_vlpb17.webp",
+          "secondaryCaption": "Interior wayfinding blade sign — matte charcoal steel directional signage with warm brass typography."
+        },
+        {
+          "id": "gn-11",
+          "type": "diptych",
+          "diptychAspect": "3/4",
+          "imageUrl": "/src/assets/raund/locked_v6/grain-neest_gn-11_imageUrl.jpg",
+          "imageCaption": "Sunlit sanctuary interior — golden four-fold emblem paired with warm linen upholstery and natural timber.",
+          "secondaryImageUrl": "/src/assets/raund/locked_v6/grain-neest_gn-11_secondaryImageUrl.jpg",
+          "secondaryCaption": "Editorial showroom poster — restrained corner lockup letting natural craftsmanship and light take center stage."
+        },
+        {
+          "id": "gn-12",
+          "type": "image",
+          "imageUrl": "/src/assets/raund/locked_v6/grain-neest_gn-12_imageUrl.png",
+          "imageCaption": "Studio & showroom merchandise — tonal embroidered cap translating the four-fold woodgrain mark into everyday wear."
+        }
+      ],
+      "cardAspect": "portrait"
+    },
+    {
       "id": "kashi-eternal-city",
       "title": "KASHI",
       "client": "Kashi — Destination Identity",
@@ -895,7 +1003,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       ],
       "coverImage": "/src/assets/raund/locked/kashi-eternal-city_cover.png",
       "colorFamily": "obsidian",
-      "layoutSpan": "standard",
+      "layoutSpan": "wide",
       "featuredInHero": true,
       "blocks": [
         {
@@ -1313,146 +1421,6 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
           "imageCaption": "Astralis Grooming — deep indigo tubes, stark white bottle, and tactile kraft packaging extending the star emblem.",
           "secondaryImageUrl": "/src/assets/raund/brand_campaigns/bc_07_lunalusd_bottles.webp",
           "secondaryCaption": "LunaLusd Skincare — minimalist botanical mist and serum vessels staged on sculptural studio plinths."
-        }
-      ],
-      "cardAspect": "landscape"
-    },
-    {
-      "id": "aeroarc-identity",
-      "title": "AEROARC",
-      "client": "AeroArc Mobility",
-      "discipline": "Logo Design",
-      "sector": "Mobility & Lifestyle",
-      "year": "2025",
-      "summary": "High-altitude aerospace emblem and wide geometric wordmark built around upward aerodynamic curvature.",
-      "overview": "AEROARC combines a crisp white orbital arc icon with an interlocking O-A typographic ligature, evoking precision flight trajectories and calm technological authority against deep jet-black backdrops.",
-      "deliverables": "Brand Mark · Custom Wordmark · Key Visual Direction",
-      "credits": "Identity: V Vivek Vardhan Reddy (RAUND)",
-      "paletteSwatches": [
-        "#090B0E",
-        "#FFFFFF",
-        "#475569"
-      ],
-      "coverImage": "/src/assets/raund/mock_picsart.jpg",
-      "colorFamily": "obsidian",
-      "layoutSpan": "standard",
-      "featuredInHero": false,
-      "blocks": [
-        {
-          "id": "aa-1",
-          "type": "image",
-          "imageUrl": "/src/assets/raund/mock_picsart.jpg",
-          "imageCaption": "AeroArc emblem aligned over contrail ascent visual."
-        }
-      ],
-      "cardAspect": "portrait"
-    },
-    {
-      "id": "grain-neest",
-      "title": "GRAIN NEEST",
-      "client": "Grain Neest Furniture Store",
-      "discipline": "Brand Identity",
-      "sector": "Furniture & Interiors",
-      "year": "2025",
-      "summary": "A timeless architectural brand identity for a premium furniture store—blending the organic rhythm of woodgrain with the warmth and sanctuary of home.",
-      "overview": "Grain Neest is a premium furniture brand that harmoniously blends natural craftsmanship with the essence of home. Rooted in authenticity and elegance, the brand represents more than just furniture—it captures the organic rhythm of woodgrain and the warmth of nesting spaces. The name itself carries symbolic weight: “Grain” reflects the organic alignment of wood fibers—symbolizing strength, direction, and authenticity—while “Neest” evokes the warmth and safety of a nest, representing home, comfort, and belonging. Together, Grain Neest becomes a poetic expression of organic structure and sanctuary.",
-      "deliverables": "Brand Identity · Four-Fold Emblem · Custom Mirrored Wordmark · Architectural Color & Material Palette · Clearspace Guidelines · Flagship Showroom Signage & Spatial Wayfinding · Merchandise",
-      "credits": "Brand Identity & Spatial Direction: V Vivek Vardhan Reddy (RAUND)",
-      "paletteSwatches": [
-        "#C69853",
-        "#9E6B43",
-        "#222426",
-        "#D5D2CC"
-      ],
-      "coverImage": "/src/assets/raund/grain_neest/08_gemini_vy0r0w.webp",
-      "colorFamily": "ochre",
-      "layoutSpan": "standard",
-      "featuredInHero": false,
-      "contentRevision": 1,
-      "blocks": [
-        {
-          "id": "gn-1",
-          "type": "text",
-          "heading": "The Brandmark — Organic Structure & Sanctuary",
-          "body": "The Grain Neest emblem is inspired by the closed concentric patterns found in wood grain, capturing the natural repetition and flow seen in high-quality timber. Four stylized G’s converge into a balanced, circular formation—mirroring the way wood grains curl and unify in nature to symbolize unity, strength, and design integrity."
-        },
-        {
-          "id": "gn-2",
-          "type": "diptych",
-          "diptychAspect": "3/4",
-          "imageUrl": "/src/assets/raund/grain_neest/03_2025052116452380.webp",
-          "imageCaption": "Brand narrative & symbolism — uniting the organic strength of “Grain” with the comfort and belonging of “Neest.”",
-          "secondaryImageUrl": "/src/assets/raund/grain_neest/01_2025052116291519.webp",
-          "secondaryCaption": "Woodgrain emblem origin — four stylized G’s forming a closed, balanced circular pattern inspired by fine timber."
-        },
-        {
-          "id": "gn-3",
-          "type": "text",
-          "heading": "Custom Typography & Mirrored Symmetry",
-          "body": "The custom typography in the Grain Neest logotype embraces modern boldness with subtle creativity. Its defining signature is the stylized mirrored “N,” breaking convention into a fluid, symmetrical form that reflects the natural duality of fine furniture: functional yet aesthetic, sturdy yet elegant."
-        },
-        {
-          "id": "gn-4",
-          "type": "diptych",
-          "diptychAspect": "3/4",
-          "imageUrl": "/src/assets/raund/grain_neest/02_2025052116374844.webp",
-          "imageCaption": "Custom GRAIN ИEEST wordmark — geometric boldness punctuated by the signature mirrored “N.”",
-          "secondaryImageUrl": "/src/assets/raund/grain_neest/17_picsart_21_1700.webp",
-          "secondaryCaption": "Ambient lounge key visual — brushed brass emblem and stark white wordmark set against sculptural showroom lighting."
-        },
-        {
-          "id": "gn-5",
-          "type": "text",
-          "heading": "Architectural Material Palette & Clearspace Precision",
-          "body": "Rather than treating color as surface decoration, the palette is drawn directly from architectural furniture materials: Brushed Brass (#C69853) for hardware and dimensional signage, Warm Cedar Wood (#9E6B43) for timber cladding and millwork, Matte Charcoal Steel (#222426) for structural framing, and Soft Concrete (#D5D2CC) as a calm neutral backdrop. Proportional clearspace rules (x = 27% of mark height) protect the emblem’s poise across every physical and digital touchpoint."
-        },
-        {
-          "id": "gn-6",
-          "type": "image",
-          "imageUrl": "/src/assets/raund/grain_neest/04_gemini_dwxgc4.webp",
-          "imageCaption": "Architectural brand color & material system — Brushed Brass, Warm Cedar Wood, Matte Charcoal Steel, and Soft Concrete."
-        },
-        {
-          "id": "gn-7",
-          "type": "image",
-          "imageUrl": "/src/assets/raund/grain_neest/11_clearspace.webp",
-          "imageCaption": "Logo clearspace specification — enforcing x = 27% proportional breathing room around the four-fold G emblem."
-        },
-        {
-          "id": "gn-8",
-          "type": "text",
-          "heading": "Flagship Showroom & Spatial Identity",
-          "body": "Across the flagship furniture store, the visual system translates directly into architecture: dimensional brushed brass signage mounted over slatted cedar reception millwork, bespoke timber door pulls inlaid with engraved brass medallions, frosted glazing marks, and matte steel wayfinding blade signs guiding visitors through Living, Dining, and Design Studio galleries."
-        },
-        {
-          "id": "gn-9",
-          "type": "image",
-          "imageUrl": "/src/assets/raund/grain_neest/06_gemini_vlpb17_1.webp",
-          "imageCaption": "Flagship showroom reception — vertical cedar slats anchoring dimensional brushed brass emblem and wordmark signage."
-        },
-        {
-          "id": "gn-10",
-          "type": "diptych",
-          "diptychAspect": "4/3",
-          "imageUrl": "/src/assets/raund/grain_neest/05_gemini_s5oqos_1.webp",
-          "imageCaption": "Bespoke entry hardware — sculptural cedar handle with circular brushed brass emblem medallion and frosted glass mark.",
-          "secondaryImageUrl": "/src/assets/raund/grain_neest/07_gemini_vlpb17.webp",
-          "secondaryCaption": "Interior wayfinding blade sign — matte charcoal steel directional signage with warm brass typography."
-        },
-        {
-          "id": "gn-11",
-          "type": "diptych",
-          "diptychAspect": "3/4",
-          "imageUrl": "/src/assets/raund/grain_neest/13_picsart_19_2321.webp",
-          "imageCaption": "Sunlit sanctuary interior — golden four-fold emblem paired with warm linen upholstery and natural timber.",
-          "secondaryImageUrl": "/src/assets/raund/grain_neest/15_picsart_21_1609.webp",
-          "secondaryCaption": "Editorial showroom poster — restrained corner lockup letting natural craftsmanship and light take center stage."
-        },
-        {
-          "id": "gn-12",
-          "type": "image",
-          "imageUrl": "/src/assets/raund/grain_neest/10_gray_cap.webp",
-          "imageCaption": "Studio & showroom merchandise — tonal embroidered cap translating the four-fold woodgrain mark into everyday wear."
         }
       ],
       "cardAspect": "landscape"

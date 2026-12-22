@@ -2,9 +2,9 @@ import {PortfolioData} from '../types/portfolio';
 
 const DB_NAME = 'raund_portfolio_studio_db';
 const STORE_NAME = 'portfolio_state';
-// Permanent stable keys anchored to the user's locked master snapshot (v5).
-const RECORD_KEY = 'active_portfolio_raund_v8';
-const LOCAL_FALLBACK_KEY = 'raund_portfolio_fallback_v8';
+// Permanent stable keys anchored to the user's locked master snapshot (v6).
+const RECORD_KEY = 'active_portfolio_raund_v9';
+const LOCAL_FALLBACK_KEY = 'raund_portfolio_fallback_v9';
 const LEGACY_KEYS: string[] = [];
 
 function openDatabase(): Promise<IDBDatabase> {
